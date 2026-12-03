@@ -1,0 +1,197 @@
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/selectors#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-Selectors competency questions"@en ;
+    rdfs:comment "The spine imports gUFO and markup. Domain questions are entailments with a positive count, an inconsistency probe, or an asserted disjointness. An expected count of 0 on an entailment is not used."@en .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/selectors#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/selectors#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-sequence> a cq:Question ;
+    cq:id "div-is-a-simple-selector-sequence" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        ASK { selectors:sampleDivSelector a selectors:SimpleSelectorSequence }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-type> a cq:Question ;
+    cq:id "div-component-is-a-type-selector" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        ASK { selectors:sampleTypeDiv a selectors:TypeSelector }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-id> a cq:Question ;
+    cq:id "sample-id-counts-toward-a" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        ASK { selectors:sampleId a selectors:CountsTowardA }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-type-c> a cq:Question ;
+    cq:id "type-selector-counts-toward-c" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        ASK { selectors:sampleTypeDiv a selectors:CountsTowardC }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-spec> a cq:Question ;
+    cq:id "div-specificity-is-zero-zero-one" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        ASK {
+            selectors:sampleDivSpec selectors:specificityA 0 ;
+                selectors:specificityB 0 ;
+                selectors:specificityC 1 .
+        }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-match> a cq:Question ;
+    cq:id "sample-match-is-an-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { selectors:sampleMatch a selectors:Matching, gufo:Event }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-html> a cq:Question ;
+    cq:id "html-names-are-ascii-case-insensitive" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        ASK { selectors:htmlHost selectors:usesNameCase selectors:asciiCaseInsensitive }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-rec> a cq:Question ;
+    cq:id "recommendation-defines-the-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX selectors: <https://hiltonroscoe.com/ns/gufo/selectors#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { selectors:rec20181106 a selectors:SelectorsRecommendation ;
+                markup:defines selectors:selectorLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-type-universal> a cq:Question ;
+    cq:id "type-selector-disjoint-universal-selector" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left selectors:TypeSelector ;
+    cq:right selectors:UniversalSelector .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-pseudo-simple> a cq:Question ;
+    cq:id "pseudo-element-disjoint-simple-selector" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left selectors:PseudoElement ;
+    cq:right selectors:SimpleSelector .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-device> a cq:Question ;
+    cq:id "device-limitation-disjoint-nonconformance" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left selectors:DeviceLimitation ;
+    cq:right selectors:Nonconformance .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-group> a cq:Question ;
+    cq:id "selector-group-disjoint-selector" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left selectors:SelectorGroup ;
+    cq:right selectors:Selector .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-class-attr> a cq:Question ;
+    cq:id "class-selector-disjoint-attribute-selector" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left selectors:ClassSelector ;
+    cq:right selectors:AttributeSelector .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-probe-both> a cq:Question ;
+    cq:id "one-pattern-cannot-be-type-and-universal" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+        selectors:probeTypeAndUniversal a selectors:TypeSelector, selectors:UniversalSelector .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-probe-not> a cq:Question ;
+    cq:id "negation-argument-cannot-be-a-negation" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        @prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+        selectors:Negation a owl:Class .
+        selectors:TypeSelector a owl:Class .
+        selectors:hasArgument a owl:ObjectProperty .
+        selectors:probeOuter a selectors:Negation ;
+            selectors:hasArgument selectors:probeInner .
+        selectors:probeInner a selectors:Negation ;
+            selectors:hasArgument selectors:probeType .
+        selectors:probeType a selectors:TypeSelector .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-probe-neg-count> a cq:Question ;
+    cq:id "negation-does-not-count-toward-b" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+        selectors:sampleNegation a selectors:CountsTowardB .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#cq-probe-universal> a cq:Question ;
+    cq:id "universal-selector-does-not-count-toward-c" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+        selectors:sampleUniversal a selectors:CountsTowardC .
+        """ .

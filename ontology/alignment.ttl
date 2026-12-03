@@ -1,0 +1,25 @@
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Alignment only. This module does not owl:imports
+# https://hiltonroscoe.com/ns/gufo/xml# .
+# The cited XML edition is the Fifth Edition of 26 November 2008, the same
+# document the XML ontology models. T5, related, different identity.
+# This owner axiom is false of a selector subject: an XML element has exactly
+# one element type and is well-formed XML. A selector subject need not be.
+# This owner axiom is false of a document tree: an XML document has exactly
+# one document element and exactly one document type.
+# This owner axiom is false of a subject attribute: the XML attribute grammar
+# is the grammar of an XML element, and a selector also tests non-XML trees.
+# None of these classes is a subclass of the XML class.
+
+<https://hiltonroscoe.com/ns/gufo/selectors#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/selectors#> ;
+    rdfs:label "Selectors alignment"@en ;
+    rdfs:comment "alignsWith only. The spine does not import the XML ontology."@en .
+
+selectors:SubjectElement markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Element> .
+selectors:SubjectAttribute markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Attribute> .
+selectors:ElementTree markup:alignsWith <https://hiltonroscoe.com/ns/gufo/xml#Document> .

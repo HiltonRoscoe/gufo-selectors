@@ -1,0 +1,1101 @@
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#coverage> a owl:Ontology ;
+    dc:title "Selectors clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. The Level 4 Working Draft is recorded. Not part of the reasoned ontology."@en .
+
+selectors:Coverage-w3c-recommendation-06-november-2018 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-06-november-2018" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading dates the tracked edition, W3C Recommendation 6 November 2018. The publication individual carries that date. The heading is not a selector class."@en ;
+    rdfs:label "w3c-recommendation-06-november-2018 coverage"@en .
+
+selectors:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The abstract names the recommendation. The patterns it summarizes are the classes in the numbered sections."@en ;
+    rdfs:label "abstract coverage"@en .
+
+selectors:Coverage-status-of-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "W3C process text for this publication. It adds no selector class."@en ;
+    rdfs:label "status-of-this-document coverage"@en .
+
+selectors:Coverage-w3c_process_revision a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c_process_revision" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table of contents lists the sections. Each section is its own clause."@en ;
+    rdfs:label "w3c_process_revision coverage"@en .
+
+selectors:Coverage-1-1-dependencies a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-dependencies" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section lists the documents this recommendation uses. Those documents are citation rows. CSS 2.1 stays a citation because gufo-css-core is not on main."@en ;
+    rdfs:label "1-1-dependencies coverage"@en .
+
+selectors:Coverage-1-2-terminology a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-terminology" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section points at CSS 2.1 for the meanings of terms such as element and attribute. Those meanings stay in the cited CSS edition."@en ;
+    rdfs:label "1-2-terminology coverage"@en .
+
+selectors:Coverage-1-3-changes-from-css2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1-3-changes-from-css2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A change list against CSS 2. The selector classes are the later sections of this recommendation."@en ;
+    rdfs:label "1-3-changes-from-css2 coverage"@en .
+
+selectors:Coverage-2-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "2-selectors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A summary of the pattern language. The syntax section and the simple-selector sections are the classes."@en ;
+    rdfs:label "2-selectors coverage"@en .
+
+selectors:Coverage-3-case-sensitivity a cov:ClauseCoverage ;
+    cov:clauseNumber "3-case-sensitivity" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NameCase, selectors:HostLanguage ;
+    rdfs:label "3-case-sensitivity coverage"@en .
+
+selectors:Coverage-4-selector-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "4-selector-syntax" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Selector, selectors:SimpleSelectorSequence, selectors:SimpleSelector, selectors:Combinator, selectors:ElementTree, selectors:SubjectElement, selectors:SelectorLanguage, selectors:EmptyPattern, selectors:WhitespaceCharacter, selectors:Matching ;
+    rdfs:label "4-selector-syntax coverage"@en .
+
+selectors:Coverage-5-groups-of-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "5-groups-of-selectors" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:SelectorGroup ;
+    rdfs:label "5-groups-of-selectors coverage"@en .
+
+selectors:Coverage-6-simple-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "6-simple-selectors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section says a simple selector is one of six kinds. Each kind is a class on its own section. This opening adds no seventh kind."@en ;
+    rdfs:label "6-simple-selectors coverage"@en .
+
+selectors:Coverage-6-1-type-selector a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-type-selector" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:TypeSelector ;
+    rdfs:label "6-1-type-selector coverage"@en .
+
+selectors:Coverage-6-1-1-type-selectors-and-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-1-type-selectors-and-namespaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NamespaceForm, selectors:DeclaredPrefix ;
+    rdfs:label "6-1-1-type-selectors-and-namespaces coverage"@en .
+
+selectors:Coverage-6-2-universal-selector a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-universal-selector" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:UniversalSelector ;
+    rdfs:label "6-2-universal-selector coverage"@en .
+
+selectors:Coverage-6-2-1-universal-selector-and-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-1-universal-selector-and-namespaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NamespaceForm ;
+    rdfs:label "6-2-1-universal-selector-and-namespaces coverage"@en .
+
+selectors:Coverage-6-3-attribute-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-attribute-selectors" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:AttributeSelector, selectors:SubjectAttribute ;
+    rdfs:label "6-3-attribute-selectors coverage"@en .
+
+selectors:Coverage-6-3-1-attribute-presence-and-value-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-1-attribute-presence-and-value-selectors" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:AttributeMatcher ;
+    rdfs:label "6-3-1-attribute-presence-and-value-selectors coverage"@en .
+
+selectors:Coverage-6-3-2-substring-matching-attribute-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-2-substring-matching-attribute-selectors" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:AttributeMatcher ;
+    rdfs:label "6-3-2-substring-matching-attribute-selectors coverage"@en .
+
+selectors:Coverage-6-3-3-attribute-selectors-and-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-3-attribute-selectors-and-namespaces" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NamespaceForm ;
+    rdfs:label "6-3-3-attribute-selectors-and-namespaces coverage"@en .
+
+selectors:Coverage-6-3-4-default-attribute-values-in-dtds a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-4-default-attribute-values-in-dtds" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Default values supplied by a DTD are a host-language and CSS question. This ontology does not import CSS or a DTD."@en ;
+    rdfs:label "6-3-4-default-attribute-values-in-dtds coverage"@en .
+
+selectors:Coverage-6-4-class-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "6-4-class-selectors" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:ClassSelector ;
+    rdfs:label "6-4-class-selectors coverage"@en .
+
+selectors:Coverage-6-5-id-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "6-5-id-selectors" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:IdSelector ;
+    rdfs:label "6-5-id-selectors coverage"@en .
+
+selectors:Coverage-6-6-pseudo-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-pseudo-classes" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:PseudoClass ;
+    rdfs:label "6-6-pseudo-classes coverage"@en .
+
+selectors:Coverage-6-6-1-dynamic-pseudo-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-1-dynamic-pseudo-classes" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:DynamicPseudoClass ;
+    rdfs:label "6-6-1-dynamic-pseudo-classes coverage"@en .
+
+selectors:Coverage-6-6-1-1-the-link-pseudo-classes-link-and-visited a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:LinkPseudoClass ;
+    rdfs:label "6-6-1-1-the-link-pseudo-classes-link-and-visited coverage"@en .
+
+selectors:Coverage-6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:UserActionPseudoClass ;
+    rdfs:label "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus coverage"@en .
+
+selectors:Coverage-6-6-2-the-target-pseudo-class-target a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-2-the-target-pseudo-class-target" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:TargetPseudoClass ;
+    rdfs:label "6-6-2-the-target-pseudo-class-target coverage"@en .
+
+selectors:Coverage-6-6-3-the-language-pseudo-class-lang a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-3-the-language-pseudo-class-lang" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:LangPseudoClass, selectors:SelectorIdentifier ;
+    rdfs:label "6-6-3-the-language-pseudo-class-lang coverage"@en .
+
+selectors:Coverage-6-6-4-the-ui-element-states-pseudo-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-4-the-ui-element-states-pseudo-classes" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:UiStatePseudoClass ;
+    rdfs:label "6-6-4-the-ui-element-states-pseudo-classes coverage"@en .
+
+selectors:Coverage-6-6-4-1-the-enabled-and-disabled-pseudo-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-4-1-the-enabled-and-disabled-pseudo-classes" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:EnabledState ;
+    rdfs:label "6-6-4-1-the-enabled-and-disabled-pseudo-classes coverage"@en .
+
+selectors:Coverage-6-6-4-2-the-checked-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:CheckedState ;
+    rdfs:label "6-6-4-2-the-checked-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-4-3-the-indeterminate-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-4-3-the-indeterminate-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:IndeterminateState ;
+    rdfs:label "6-6-4-3-the-indeterminate-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-structural-pseudo-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-structural-pseudo-classes" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:StructuralPseudoClass ;
+    rdfs:label "6-6-5-structural-pseudo-classes coverage"@en .
+
+selectors:Coverage-6-6-5-1-root-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-1-root-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:RootPseudoClass ;
+    rdfs:label "6-6-5-1-root-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-2-nth-child-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-2-nth-child-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NthChild, selectors:AnPlusB ;
+    rdfs:label "6-6-5-2-nth-child-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-3-nth-last-child-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-3-nth-last-child-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NthLastChild ;
+    rdfs:label "6-6-5-3-nth-last-child-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-4-nth-of-type-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-4-nth-of-type-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NthOfType ;
+    rdfs:label "6-6-5-4-nth-of-type-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-5-nth-last-of-type-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-5-nth-last-of-type-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:NthLastOfType ;
+    rdfs:label "6-6-5-5-nth-last-of-type-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-6-first-child-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-6-first-child-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:FirstChild ;
+    rdfs:label "6-6-5-6-first-child-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-7-last-child-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-7-last-child-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:LastChild ;
+    rdfs:label "6-6-5-7-last-child-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-8-first-of-type-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-8-first-of-type-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:FirstOfType ;
+    rdfs:label "6-6-5-8-first-of-type-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-9-last-of-type-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-9-last-of-type-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:LastOfType ;
+    rdfs:label "6-6-5-9-last-of-type-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-10-only-child-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-10-only-child-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:OnlyChild ;
+    rdfs:label "6-6-5-10-only-child-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-11-only-of-type-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-11-only-of-type-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:OnlyOfType ;
+    rdfs:label "6-6-5-11-only-of-type-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-5-12-empty-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-5-12-empty-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:EmptyPseudoClass ;
+    rdfs:label "6-6-5-12-empty-pseudo-class coverage"@en .
+
+selectors:Coverage-6-6-6-blank a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-6-blank" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading is an empty placeholder between the structural pseudo-classes and negation."@en ;
+    rdfs:label "6-6-6-blank coverage"@en .
+
+selectors:Coverage-6-6-7-the-negation-pseudo-class a cov:ClauseCoverage ;
+    cov:clauseNumber "6-6-7-the-negation-pseudo-class" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Negation ;
+    rdfs:label "6-6-7-the-negation-pseudo-class coverage"@en .
+
+selectors:Coverage-7-pseudo-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "7-pseudo-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:PseudoElement ;
+    rdfs:label "7-pseudo-elements coverage"@en .
+
+selectors:Coverage-7-1-the-first-line-pseudo-element a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-the-first-line-pseudo-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:PseudoElement ;
+    rdfs:label "7-1-the-first-line-pseudo-element coverage"@en .
+
+selectors:Coverage-7-1-1-first-formatted-line-definition-in-css a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-1-first-formatted-line-definition-in-css" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "How the first formatted line is computed is a CSS 2.1 rule. The pseudo-element individual is on the parent section. The line box stays with the cited CSS edition."@en ;
+    rdfs:label "7-1-1-first-formatted-line-definition-in-css coverage"@en .
+
+selectors:Coverage-7-2-the-first-letter-pseudo-element a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-the-first-letter-pseudo-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:PseudoElement ;
+    rdfs:label "7-2-the-first-letter-pseudo-element coverage"@en .
+
+selectors:Coverage-7-2-1-application-in-css a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-1-application-in-css" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "How the first letter is styled is a CSS rule. The pseudo-element individual is on the parent section."@en ;
+    rdfs:label "7-2-1-application-in-css coverage"@en .
+
+selectors:Coverage-7-3-blank a cov:ClauseCoverage ;
+    cov:clauseNumber "7-3-blank" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The heading is an empty placeholder. The before and after individuals are the next section."@en ;
+    rdfs:label "7-3-blank coverage"@en .
+
+selectors:Coverage-7-4-the-before-and-after-pseudo-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "7-4-the-before-and-after-pseudo-elements" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:PseudoElement ;
+    rdfs:label "7-4-the-before-and-after-pseudo-elements coverage"@en .
+
+selectors:Coverage-8-combinators a cov:ClauseCoverage ;
+    cov:clauseNumber "8-combinators" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Combinator ;
+    rdfs:label "8-combinators coverage"@en .
+
+selectors:Coverage-8-1-descendant-combinator a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-descendant-combinator" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Combinator ;
+    rdfs:label "8-1-descendant-combinator coverage"@en .
+
+selectors:Coverage-8-2-child-combinators a cov:ClauseCoverage ;
+    cov:clauseNumber "8-2-child-combinators" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Combinator ;
+    rdfs:label "8-2-child-combinators coverage"@en .
+
+selectors:Coverage-8-3-sibling-combinators a cov:ClauseCoverage ;
+    cov:clauseNumber "8-3-sibling-combinators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section groups the two sibling combinators. Each combinator is an individual on its own section."@en ;
+    rdfs:label "8-3-sibling-combinators coverage"@en .
+
+selectors:Coverage-8-3-1-next-sibling-combinator a cov:ClauseCoverage ;
+    cov:clauseNumber "8-3-1-next-sibling-combinator" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Combinator ;
+    rdfs:label "8-3-1-next-sibling-combinator coverage"@en .
+
+selectors:Coverage-8-3-2-subsequent-sibling-combinator a cov:ClauseCoverage ;
+    cov:clauseNumber "8-3-2-subsequent-sibling-combinator" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Combinator ;
+    rdfs:label "8-3-2-subsequent-sibling-combinator coverage"@en .
+
+selectors:Coverage-9-calculating-a-selector-s-specificity a cov:ClauseCoverage ;
+    cov:clauseNumber "9-calculating-a-selector-s-specificity" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Specificity, selectors:CountsTowardA, selectors:CountsTowardB, selectors:CountsTowardC ;
+    rdfs:label "9-calculating-a-selector-s-specificity coverage"@en .
+
+selectors:Coverage-10-the-grammar-of-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "10-the-grammar-of-selectors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section says the grammar is LL(1) and locally LL(2), and that the production block is the next section. The production individuals are that child."@en ;
+    rdfs:label "10-the-grammar-of-selectors coverage"@en .
+
+selectors:Coverage-10-1-grammar a cov:ClauseCoverage ;
+    cov:clauseNumber "10-1-grammar" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:Production ;
+    rdfs:label "10-1-grammar coverage"@en .
+
+selectors:Coverage-10-2-lexical-scanner a cov:ClauseCoverage ;
+    cov:clauseNumber "10-2-lexical-scanner" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The scanner is a character-level Flex description with CSS escapes and Unicode tables. Those tables are the cited Unicode and CSS editions, not a selector class."@en ;
+    rdfs:label "10-2-lexical-scanner coverage"@en .
+
+selectors:Coverage-11-profiles a cov:ClauseCoverage ;
+    cov:clauseNumber "11-profiles" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:SelectorProfile ;
+    rdfs:label "11-profiles coverage"@en .
+
+selectors:Coverage-12-conformance-and-requirements a cov:ClauseCoverage ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    cov:status "encoded" ;
+    cov:addressedBy selectors:UserAgent, selectors:InvalidSelector, selectors:UndeclaredPrefix, selectors:DeviceLimitation, selectors:Nonconformance, selectors:ProfileRequirement, selectors:Matching ;
+    rdfs:label "12-conformance-and-requirements coverage"@en .
+
+selectors:Coverage-13-tests a cov:ClauseCoverage ;
+    cov:clauseNumber "13-tests" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section points at a test suite. The suite is not a selector class."@en ;
+    rdfs:label "13-tests coverage"@en .
+
+selectors:Coverage-14-acknowledgements a cov:ClauseCoverage ;
+    cov:clauseNumber "14-acknowledgements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Credits for the recommendation. No selector class."@en ;
+    rdfs:label "14-acknowledgements coverage"@en .
+
+selectors:Coverage-15-1-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "15-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The normative bibliography. Each cited document is a row in the citation record."@en ;
+    rdfs:label "15-1-normative-references coverage"@en .
+
+selectors:Coverage-15-2-informative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "15-2-informative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The informative bibliography. Each cited document is a row in the citation record."@en ;
+    rdfs:label "15-2-informative-references coverage"@en .
+
+selectors:Coverage-15-3-changes a cov:ClauseCoverage ;
+    cov:clauseNumber "15-3-changes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A change log against earlier drafts. The modeled edition is the Recommendation of 6 November 2018."@en ;
+    rdfs:label "15-3-changes coverage"@en .
+
+selectors:Coverage-l4-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "l4-abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Abstract is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "l4-abstract coverage"@en .
+
+selectors:Coverage-sotd a cov:ClauseCoverage ;
+    cov:clauseNumber "sotd" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Status of this document is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "sotd coverage"@en .
+
+selectors:Coverage-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Table of Contents is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "contents coverage"@en .
+
+selectors:Coverage-placement a cov:ClauseCoverage ;
+    cov:clauseNumber "placement" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "1.1. Module Interactions is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "placement coverage"@en .
+
+selectors:Coverage-overview a cov:ClauseCoverage ;
+    cov:clauseNumber "overview" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "2. Selectors Overview is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "overview coverage"@en .
+
+selectors:Coverage-structure a cov:ClauseCoverage ;
+    cov:clauseNumber "structure" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.1. Structure and Terminology is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "structure coverage"@en .
+
+selectors:Coverage-featureless-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "featureless-elements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.2.1. Featureless Elements is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "featureless-elements coverage"@en .
+
+selectors:Coverage-scoping a cov:ClauseCoverage ;
+    cov:clauseNumber "scoping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.3. Scoped Selectors is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "scoping coverage"@en .
+
+selectors:Coverage-relative a cov:ClauseCoverage ;
+    cov:clauseNumber "relative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.4. Relative Selectors is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "relative coverage"@en .
+
+selectors:Coverage-pseudo-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "pseudo-classes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.5. Pseudo-classes is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "pseudo-classes coverage"@en .
+
+selectors:Coverage-pseudo-element-syntax a cov:ClauseCoverage ;
+    cov:clauseNumber "pseudo-element-syntax" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.6.1. Syntax is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "pseudo-element-syntax coverage"@en .
+
+selectors:Coverage-pseudo-element-attachment a cov:ClauseCoverage ;
+    cov:clauseNumber "pseudo-element-attachment" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.6.2. Binding to the Document Tree is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "pseudo-element-attachment coverage"@en .
+
+selectors:Coverage-pseudo-element-states a cov:ClauseCoverage ;
+    cov:clauseNumber "pseudo-element-states" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.6.3. Pseudo-classing Pseudo-elements is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "pseudo-element-states coverage"@en .
+
+selectors:Coverage-sub-pseudo-elements a cov:ClauseCoverage ;
+    cov:clauseNumber "sub-pseudo-elements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.6.4. Sub-pseudo-elements is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "sub-pseudo-elements coverage"@en .
+
+selectors:Coverage-pseudo-element-structure a cov:ClauseCoverage ;
+    cov:clauseNumber "pseudo-element-structure" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.6.5. Internal Structure is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "pseudo-element-structure coverage"@en .
+
+selectors:Coverage-case-sensitive a cov:ClauseCoverage ;
+    cov:clauseNumber "case-sensitive" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.7. Characters and case sensitivity is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "case-sensitive coverage"@en .
+
+selectors:Coverage-namespaces a cov:ClauseCoverage ;
+    cov:clauseNumber "namespaces" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.8. Declaring Namespace Prefixes is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "namespaces coverage"@en .
+
+selectors:Coverage-invalid a cov:ClauseCoverage ;
+    cov:clauseNumber "invalid" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.9. Invalid Selectors and Error Handling is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "invalid coverage"@en .
+
+selectors:Coverage-legacy-aliasing a cov:ClauseCoverage ;
+    cov:clauseNumber "legacy-aliasing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "3.10. Legacy Aliases is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "legacy-aliasing coverage"@en .
+
+selectors:Coverage-grouping a cov:ClauseCoverage ;
+    cov:clauseNumber "grouping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.1. Selector Lists is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "grouping coverage"@en .
+
+selectors:Coverage-matches a cov:ClauseCoverage ;
+    cov:clauseNumber "matches" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.2. The Matches-Any Pseudo-class: :is() is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "matches coverage"@en .
+
+selectors:Coverage-negation a cov:ClauseCoverage ;
+    cov:clauseNumber "negation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.3. The Negation (Matches-None) Pseudo-class: :not() is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "negation coverage"@en .
+
+selectors:Coverage-zero-matches a cov:ClauseCoverage ;
+    cov:clauseNumber "zero-matches" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.4. The Specificity-adjustment Pseudo-class: :where() is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "zero-matches coverage"@en .
+
+selectors:Coverage-relational a cov:ClauseCoverage ;
+    cov:clauseNumber "relational" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "4.5. The Relational Pseudo-class: :has() is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "relational coverage"@en .
+
+selectors:Coverage-type-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "type-selectors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "5.1. Type (tag name) selector is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "type-selectors coverage"@en .
+
+selectors:Coverage-the-universal-selector a cov:ClauseCoverage ;
+    cov:clauseNumber "the-universal-selector" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "5.2. Universal selector is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-universal-selector coverage"@en .
+
+selectors:Coverage-type-nmsp a cov:ClauseCoverage ;
+    cov:clauseNumber "type-nmsp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "5.3. Namespaces in Elemental Selectors is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "type-nmsp coverage"@en .
+
+selectors:Coverage-the-defined-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-defined-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "5.4. The Defined Pseudo-class: :defined is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-defined-pseudo coverage"@en .
+
+selectors:Coverage-attribute-representation a cov:ClauseCoverage ;
+    cov:clauseNumber "attribute-representation" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.1. Attribute presence and value selectors is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "attribute-representation coverage"@en .
+
+selectors:Coverage-attribute-substrings a cov:ClauseCoverage ;
+    cov:clauseNumber "attribute-substrings" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.2. Substring matching attribute selectors is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "attribute-substrings coverage"@en .
+
+selectors:Coverage-attribute-case a cov:ClauseCoverage ;
+    cov:clauseNumber "attribute-case" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.3. Case-sensitivity is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "attribute-case coverage"@en .
+
+selectors:Coverage-attrnmsp a cov:ClauseCoverage ;
+    cov:clauseNumber "attrnmsp" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.4. Attribute selectors and namespaces is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "attrnmsp coverage"@en .
+
+selectors:Coverage-def-values a cov:ClauseCoverage ;
+    cov:clauseNumber "def-values" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.5. Default attribute values in DTDs is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "def-values coverage"@en .
+
+selectors:Coverage-class-html a cov:ClauseCoverage ;
+    cov:clauseNumber "class-html" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.6. Class selectors is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "class-html coverage"@en .
+
+selectors:Coverage-id-selectors a cov:ClauseCoverage ;
+    cov:clauseNumber "id-selectors" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "6.7. ID selectors is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "id-selectors coverage"@en .
+
+selectors:Coverage-the-dir-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-dir-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.1. The Directionality Pseudo-class: :dir() is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-dir-pseudo coverage"@en .
+
+selectors:Coverage-the-lang-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-lang-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "7.2. The Language Pseudo-class: :lang() is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-lang-pseudo coverage"@en .
+
+selectors:Coverage-the-any-link-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-any-link-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "8.1. The Hyperlink Pseudo-class: :any-link is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-any-link-pseudo coverage"@en .
+
+selectors:Coverage-link a cov:ClauseCoverage ;
+    cov:clauseNumber "link" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "8.2. The Link History Pseudo-classes: :link and :visited is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "link coverage"@en .
+
+selectors:Coverage-the-target-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-target-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "8.3. The Target Pseudo-class: :target is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-target-pseudo coverage"@en .
+
+selectors:Coverage-the-scope-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-scope-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "8.4. The Reference Element Pseudo-class: :scope is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-scope-pseudo coverage"@en .
+
+selectors:Coverage-the-hover-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-hover-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "9.1. The Pointer Hover Pseudo-class: :hover is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-hover-pseudo coverage"@en .
+
+selectors:Coverage-the-active-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-active-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "9.2. The Activation Pseudo-class: :active is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-active-pseudo coverage"@en .
+
+selectors:Coverage-the-focus-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-focus-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "9.3. The Input Focus Pseudo-class: :focus is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-focus-pseudo coverage"@en .
+
+selectors:Coverage-the-focus-visible-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-focus-visible-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "9.4. The Focus-Indicated Pseudo-class: :focus-visible is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-focus-visible-pseudo coverage"@en .
+
+selectors:Coverage-the-focus-within-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-focus-within-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "9.5. The Focus Container Pseudo-class: :focus-within is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-focus-within-pseudo coverage"@en .
+
+selectors:Coverage-video-state a cov:ClauseCoverage ;
+    cov:clauseNumber "video-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.1. Media Playback State: the :playing , :paused , and :seeking pseudo-classes is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "video-state coverage"@en .
+
+selectors:Coverage-media-loading-state a cov:ClauseCoverage ;
+    cov:clauseNumber "media-loading-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.2. Media Loading State: the :buffering and :stalled pseudo-classes is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "media-loading-state coverage"@en .
+
+selectors:Coverage-sound-state a cov:ClauseCoverage ;
+    cov:clauseNumber "sound-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "10.3. Sound State: the :muted and :volume-locked pseudo-classes is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "sound-state coverage"@en .
+
+selectors:Coverage-open-state a cov:ClauseCoverage ;
+    cov:clauseNumber "open-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "11.1. Collapse State: the :open pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "open-state coverage"@en .
+
+selectors:Coverage-popover-open-state a cov:ClauseCoverage ;
+    cov:clauseNumber "popover-open-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "11.2. Popover State: the :popover-open pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "popover-open-state coverage"@en .
+
+selectors:Coverage-modal-state a cov:ClauseCoverage ;
+    cov:clauseNumber "modal-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "11.3. Modal (Exclusive Interaction) State: the :modal pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "modal-state coverage"@en .
+
+selectors:Coverage-fullscreen-state a cov:ClauseCoverage ;
+    cov:clauseNumber "fullscreen-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "11.4. Fullscreen Presentation State: the :fullscreen pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "fullscreen-state coverage"@en .
+
+selectors:Coverage-pip-state a cov:ClauseCoverage ;
+    cov:clauseNumber "pip-state" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "11.5. Picture-in-Picture Presentation State: the :picture-in-picture pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "pip-state coverage"@en .
+
+selectors:Coverage-enableddisabled a cov:ClauseCoverage ;
+    cov:clauseNumber "enableddisabled" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.1.1. The :enabled and :disabled Pseudo-classes is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "enableddisabled coverage"@en .
+
+selectors:Coverage-rw-pseudos a cov:ClauseCoverage ;
+    cov:clauseNumber "rw-pseudos" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.1.2. The Mutability Pseudo-classes: :read-only and :read-write is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "rw-pseudos coverage"@en .
+
+selectors:Coverage-placeholder a cov:ClauseCoverage ;
+    cov:clauseNumber "placeholder" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.1.3. The Placeholder-shown Pseudo-class: :placeholder-shown is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "placeholder coverage"@en .
+
+selectors:Coverage-autofill a cov:ClauseCoverage ;
+    cov:clauseNumber "autofill" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.1.4. The Automatic Input Pseudo-class: :autofill is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "autofill coverage"@en .
+
+selectors:Coverage-the-default-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-default-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.1.5. The Default-option Pseudo-class: :default is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-default-pseudo coverage"@en .
+
+selectors:Coverage-checked a cov:ClauseCoverage ;
+    cov:clauseNumber "checked" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.2.1. The Selected-option Pseudo-classes: :checked , :unchecked , and :indeterminate is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "checked coverage"@en .
+
+selectors:Coverage-validity-pseudos a cov:ClauseCoverage ;
+    cov:clauseNumber "validity-pseudos" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.3.1. The Validity Pseudo-classes: :valid and :invalid is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "validity-pseudos coverage"@en .
+
+selectors:Coverage-range-pseudos a cov:ClauseCoverage ;
+    cov:clauseNumber "range-pseudos" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.3.2. The Range Pseudo-classes: :in-range and :out-of-range is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "range-pseudos coverage"@en .
+
+selectors:Coverage-opt-pseudos a cov:ClauseCoverage ;
+    cov:clauseNumber "opt-pseudos" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.3.3. The Optionality Pseudo-classes: :required and :optional is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "opt-pseudos coverage"@en .
+
+selectors:Coverage-user-pseudos a cov:ClauseCoverage ;
+    cov:clauseNumber "user-pseudos" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "12.3.4. The User-interaction Pseudo-classes: :user-valid and :user-invalid is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "user-pseudos coverage"@en .
+
+selectors:Coverage-the-root-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-root-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.1. :root pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-root-pseudo coverage"@en .
+
+selectors:Coverage-the-empty-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-empty-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.2. :empty pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-empty-pseudo coverage"@en .
+
+selectors:Coverage-the-nth-child-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-nth-child-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.3.1. :nth-child() pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-nth-child-pseudo coverage"@en .
+
+selectors:Coverage-the-nth-last-child-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-nth-last-child-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.3.2. :nth-last-child() pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-nth-last-child-pseudo coverage"@en .
+
+selectors:Coverage-the-first-child-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-first-child-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.3.3. :first-child pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-first-child-pseudo coverage"@en .
+
+selectors:Coverage-the-last-child-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-last-child-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.3.4. :last-child pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-last-child-pseudo coverage"@en .
+
+selectors:Coverage-the-only-child-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-only-child-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.3.5. :only-child pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-only-child-pseudo coverage"@en .
+
+selectors:Coverage-the-nth-of-type-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-nth-of-type-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.4.1. :nth-of-type() pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-nth-of-type-pseudo coverage"@en .
+
+selectors:Coverage-the-nth-last-of-type-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-nth-last-of-type-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.4.2. :nth-last-of-type() pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-nth-last-of-type-pseudo coverage"@en .
+
+selectors:Coverage-the-first-of-type-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-first-of-type-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.4.3. :first-of-type pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-first-of-type-pseudo coverage"@en .
+
+selectors:Coverage-the-last-of-type-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-last-of-type-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.4.4. :last-of-type pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-last-of-type-pseudo coverage"@en .
+
+selectors:Coverage-the-only-of-type-pseudo a cov:ClauseCoverage ;
+    cov:clauseNumber "the-only-of-type-pseudo" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "13.4.5. :only-of-type pseudo-class is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "the-only-of-type-pseudo coverage"@en .
+
+selectors:Coverage-descendant-combinators a cov:ClauseCoverage ;
+    cov:clauseNumber "descendant-combinators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "14.1. Descendant combinator ( ) is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "descendant-combinators coverage"@en .
+
+selectors:Coverage-child-combinators a cov:ClauseCoverage ;
+    cov:clauseNumber "child-combinators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "14.2. Child combinator ( > ) is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "child-combinators coverage"@en .
+
+selectors:Coverage-adjacent-sibling-combinators a cov:ClauseCoverage ;
+    cov:clauseNumber "adjacent-sibling-combinators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "14.3. Next-sibling combinator ( + ) is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "adjacent-sibling-combinators coverage"@en .
+
+selectors:Coverage-general-sibling-combinators a cov:ClauseCoverage ;
+    cov:clauseNumber "general-sibling-combinators" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "14.4. Subsequent-sibling combinator ( ~ ) is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "general-sibling-combinators coverage"@en .
+
+selectors:Coverage-specificity-rules a cov:ClauseCoverage ;
+    cov:clauseNumber "specificity-rules" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "15. Calculating a selector’s specificity is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "specificity-rules coverage"@en .
+
+selectors:Coverage-forgiving-selector a cov:ClauseCoverage ;
+    cov:clauseNumber "forgiving-selector" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "16.1. <forgiving-selector-list> and <forgiving-relative-selector-list> is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "forgiving-selector coverage"@en .
+
+selectors:Coverage-parse-selector a cov:ClauseCoverage ;
+    cov:clauseNumber "parse-selector" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "17.1. Parse A Selector is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "parse-selector coverage"@en .
+
+selectors:Coverage-parse-relative-selector a cov:ClauseCoverage ;
+    cov:clauseNumber "parse-relative-selector" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "17.2. Parse A Relative Selector is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "parse-relative-selector coverage"@en .
+
+selectors:Coverage-match-against-element a cov:ClauseCoverage ;
+    cov:clauseNumber "match-against-element" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "17.3. Match a Selector Against an Element is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "match-against-element coverage"@en .
+
+selectors:Coverage-match-against-pseudo-element a cov:ClauseCoverage ;
+    cov:clauseNumber "match-against-pseudo-element" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "17.4. Match a Selector Against a Pseudo-element is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "match-against-pseudo-element coverage"@en .
+
+selectors:Coverage-match-against-tree a cov:ClauseCoverage ;
+    cov:clauseNumber "match-against-tree" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "17.5. Match a Selector Against a Tree is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "match-against-tree coverage"@en .
+
+selectors:Coverage-dom-mapping a cov:ClauseCoverage ;
+    cov:clauseNumber "dom-mapping" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix A: Guidance on Mapping Source Documents & Data to an Element Tree is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "dom-mapping coverage"@en .
+
+selectors:Coverage-compat a cov:ClauseCoverage ;
+    cov:clauseNumber "compat" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix B: Obsolete but Required -webkit- Parsing Quirks for Web Compat is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "compat coverage"@en .
+
+selectors:Coverage-visited-privacy a cov:ClauseCoverage ;
+    cov:clauseNumber "visited-privacy" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Appendix C: Example Privacy-Preserving :visited Restrictions is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "visited-privacy coverage"@en .
+
+selectors:Coverage-changes-2022-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-2022-11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.1. Changes since the 11 November 2022 Working Draft is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-2022-11 coverage"@en .
+
+selectors:Coverage-changes-2022-05 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-2022-05" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.2. Changes since the 7 May 2022 Working Draft is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-2022-05 coverage"@en .
+
+selectors:Coverage-changes-2018-11 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-2018-11" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.3. Changes since the 21 November 2018 Working Draft is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-2018-11 coverage"@en .
+
+selectors:Coverage-changes-2018-02 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-2018-02" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.4. Changes since the 2 February 2018 Working Draft is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-2018-02 coverage"@en .
+
+selectors:Coverage-changes-2013 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-2013" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.5. Changes since the 2 May 2013 Working Draft is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-2013 coverage"@en .
+
+selectors:Coverage-changes-2012 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-2012" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.6. Changes since the 23 August 2012 Working Draft is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-2012 coverage"@en .
+
+selectors:Coverage-changes-2011 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-2011" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.7. Changes since the 29 September 2011 Working Draft is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-2011 coverage"@en .
+
+selectors:Coverage-changes-level-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "changes-level-3" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "18.8. Changes Since Level 3 is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "changes-level-3 coverage"@en .
+
+selectors:Coverage-acknowledgements a cov:ClauseCoverage ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "19. Acknowledgements is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "acknowledgements coverage"@en .
+
+selectors:Coverage-privacy a cov:ClauseCoverage ;
+    cov:clauseNumber "privacy" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Privacy Considerations is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "privacy coverage"@en .
+
+selectors:Coverage-security a cov:ClauseCoverage ;
+    cov:clauseNumber "security" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Security Considerations is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "security coverage"@en .
+
+selectors:Coverage-w3c-conventions a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-conventions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Document conventions of the Selectors Level 4 Working Draft of 22 January 2026. One sentence adopts the RFC 2119 meanings of the requirement keywords for that draft. Another is the draft's advisement template, whose sample sentence tells a user agent to provide an accessible alternative. Neither sentence is a selector pattern of the Recommendation of 6 November 2018."@en ;
+    rdfs:label "w3c-conventions coverage"@en .
+
+selectors:Coverage-w3c-conformance-classes a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-conformance-classes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Conformance classes is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "w3c-conformance-classes coverage"@en .
+
+selectors:Coverage-w3c-conform-future-proofing a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-conform-future-proofing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Implementations of Unstable and Proprietary Features is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "w3c-conform-future-proofing coverage"@en .
+
+selectors:Coverage-w3c-testing a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-testing" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Non-experimental implementations is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "w3c-testing coverage"@en .
+
+selectors:Coverage-index-defined-here a cov:ClauseCoverage ;
+    cov:clauseNumber "index-defined-here" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Terms defined by this specification is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "index-defined-here coverage"@en .
+
+selectors:Coverage-index-defined-elsewhere a cov:ClauseCoverage ;
+    cov:clauseNumber "index-defined-elsewhere" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Terms defined by reference is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "index-defined-elsewhere coverage"@en .
+
+selectors:Coverage-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Normative References is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "normative coverage"@en .
+
+selectors:Coverage-informative a cov:ClauseCoverage ;
+    cov:clauseNumber "informative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Informative References is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "informative coverage"@en .
+
+selectors:Coverage-issues-index a cov:ClauseCoverage ;
+    cov:clauseNumber "issues-index" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Issues Index is a section of the Selectors Level 4 Working Draft of 22 January 2026. This repository axiomatizes the Recommendation of 6 November 2018. This draft section adds no selector class."@en ;
+    rdfs:label "issues-index coverage"@en .

@@ -1,0 +1,7 @@
+# Pinned upstreams for the generated repository.
+# gufo-coverage and gufo-harness are Maven-installed by CI; every other pin is
+# bridged as a sibling checkout. Refs are tags or SHAs; never branches.
+# Bumped only via cascade PRs (dep-updated).
+gufo-coverage=85512ad5ce92036805fe01902e0a60c92e3c9dd5
+gufo-harness=2fb9970004267e5fd6c5433afe807700f6a50060
+gufo-markup=ae845411f87cdc6988e77c43f369ccbaedc8d140
