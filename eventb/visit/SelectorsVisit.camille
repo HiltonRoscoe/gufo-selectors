@@ -1,0 +1,14 @@
+context SelectorsVisit /* Carriers for clause 6-6-1-1. The element phase is machine state. The two selector patterns stay in OWL. */
+
+sets
+  Element /* Individuals of selectors:SubjectElement. The element is not the selector pattern. */
+  Phase /* unvisited or visited. Not the OWL oneOf of the two link selector patterns. */
+
+constants
+  unvisited
+  visited
+
+axioms
+  @phases partition(Phase,{unvisited},{visited}) /* The phases are distinct and exhaust Phase. */
+
+end

@@ -18,6 +18,16 @@ Definitions in the Turtle are original wording. `selectors:specQuote` is declare
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
+## Event-B
+
+Behavioral sentences are Camille text under `eventb/`. The registry is `eventb/behavior-coverage.ttl`. It imports the Event-B coverage vocabulary and does not import the language module. The reasoned Turtle does not name that vocabulary.
+
+The closure of `https://hiltonroscoe.com/ns/gufo/selectors#language` is that module, the spine, gUFO, and markup. Markup has no Event-B model. These developments do not import one. A class from another ontology is used only when this ontology imports it. Phase constants such as `pending` and `subject` are machine state.
+
+`eventb/matching` is `selectors:Matching`. The event is enabled when the pattern is a selector and the element satisfies it, and afterwards that element is a subject. An empty or otherwise invalid pattern is not a selector, so the same guard covers section 12. Visit, hover, active, focus, and checked are further before-and-after sentences. Each after-state is its own development. A sentence the edition leaves to the user agent, the host language, or another specification is recorded and has no machine.
+
+Rodin runs on pull requests as `eventb / rodin`. That job is not a required check. The ontology gate is unchanged. The reading procedure is `skills/eventb-spec-reading/`.
+
 ```
 references/                    pinned editions
 ontology/foundational.ttl      spine. Imports gUFO and markup. No domain class
@@ -30,6 +40,7 @@ ontology/clauses.ttl           clause manifest
 ontology/coverage.ttl          one Coverage- entry per leaf
 ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
+eventb/                        Camille developments and the coverage registry
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map, written before any class
 tests are under src/test/java

@@ -1,0 +1,26 @@
+machine FocusLose /* Abstract machine for clause 6-6-1-2. Focus stops applying when the element loses the focus. */
+
+sees SelectorsFocusEnd
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ focused
+  end
+
+  event loseFocus /* The element no longer has the focus. */
+  any element
+  where
+  @grd_phase phase=focused
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ blurred
+  end
+
+end

@@ -1,0 +1,26 @@
+machine FocusTake /* Abstract machine for clause 6-6-1-2. Focus applies while the element has the focus. */
+
+sees SelectorsFocus
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ blurred
+  end
+
+  event takeFocus /* The element accepts input, so focus applies. */
+  any element
+  where
+  @grd_phase phase=blurred
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ focused
+  end
+
+end

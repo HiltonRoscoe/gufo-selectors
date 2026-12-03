@@ -1,0 +1,26 @@
+machine VisitLink /* Abstract machine for clause 6-6-1-1. Before the visit the link has not been visited. After the visit it has. */
+
+sees SelectorsVisit
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ unvisited
+  end
+
+  event visit /* The link has been visited. unvisited and visited are machine phases, not the selector individuals linkPseudo and visitedPseudo. */
+  any element
+  where
+  @grd_phase phase=unvisited
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ visited
+  end
+
+end

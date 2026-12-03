@@ -1,0 +1,17 @@
+context SelectorsMatching /* Shallow carriers for clause 4-selector-syntax. Selector, Element, Tree, and Agent name the closure classes. Phase is machine state. The language module does not import this file. */
+
+sets
+  Selector /* Individuals of selectors:Selector. An empty pattern is not in this set. */
+  Element /* Individuals of selectors:SubjectElement. The element is not the event. */
+  Tree /* Individuals of selectors:ElementTree. The tree is not the element. */
+  Agent /* Individuals of selectors:UserAgent. The agent is not the matching event. */
+  Phase /* pending or subject. Not an OWL class. */
+
+constants
+  pending
+  subject
+
+axioms
+  @phases partition(Phase,{pending},{subject}) /* The phases are distinct and exhaust Phase. */
+
+end

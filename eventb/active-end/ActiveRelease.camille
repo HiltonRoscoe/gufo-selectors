@@ -1,0 +1,26 @@
+machine ActiveRelease /* Abstract machine for clause 6-6-1-2. Active stops applying when the activation ends. */
+
+sees SelectorsActiveEnd
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ engaged
+  end
+
+  event release /* The activation ends, so active does not apply. */
+  any element
+  where
+  @grd_phase phase=engaged
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ idle
+  end
+
+end

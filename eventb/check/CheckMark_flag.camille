@@ -1,0 +1,34 @@
+machine CheckMark_flag /* Superposition. checkedFlag records that checked applies. */
+
+refines CheckMark
+
+sees SelectorsCheck
+
+variables
+  phase /* Retained from CheckMark. */
+  checkedFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag checkedFlag∈BOOL
+  @glue phase=checked⇔checkedFlag=TRUE /* Gluing invariant. checked is exactly a completed markChecked. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ clear
+  @init_flag checkedFlag ≔ FALSE
+  end
+
+  event markChecked /* Same guards as the abstract event. Sets the flag as the phase changes. */
+  refines markChecked
+  any element
+  where
+  @grd_phase phase=clear
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ checked
+  @act_flag checkedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,26 @@
+machine HoverDesignate /* Abstract machine for clause 6-6-1-2. Hover applies while the user designates the element. */
+
+sees SelectorsHover
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ resting
+  end
+
+  event designate /* The user designates the element, so hover applies. Hover, active, and focus stay separate phases because an element may be in several of them. */
+  any element
+  where
+  @grd_phase phase=resting
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ hovering
+  end
+
+end

@@ -1,0 +1,14 @@
+context SelectorsHoverEnd /* Carriers for leaving hover in clause 6-6-1-2. */
+
+sets
+  Element /* Individuals of selectors:SubjectElement. The element is not the selector pattern. */
+  Phase /* hovering or resting. Not an OWL class. */
+
+constants
+  hovering
+  resting
+
+axioms
+  @phases partition(Phase,{hovering},{resting}) /* The phases are distinct and exhaust Phase. */
+
+end

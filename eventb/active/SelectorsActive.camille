@@ -1,0 +1,14 @@
+context SelectorsActive /* Carriers for the active half of clause 6-6-1-2. */
+
+sets
+  Element /* Individuals of selectors:SubjectElement. The element is not the selector pattern. */
+  Phase /* idle or engaged. Not an OWL class. */
+
+constants
+  idle
+  engaged
+
+axioms
+  @phases partition(Phase,{idle},{engaged}) /* The phases are distinct and exhaust Phase. */
+
+end
