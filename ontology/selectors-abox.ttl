@@ -1,0 +1,97 @@
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#examples> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/selectors#> , <http://purl.org/nemo/gufo#> ;
+    rdfs:label "Selectors examples"@en ;
+    rdfs:comment "Examples for the Recommendation of 6 November 2018. This file does not import the language module IRI. The gate unions the axioms."@en .
+
+selectors:rec20181106 a selectors:SelectorsRecommendation ;
+    rdfs:label "Selectors Level 3, 6 November 2018"@en ;
+    markup:defines selectors:selectorLanguage .
+
+selectors:selectorLanguage a selectors:SelectorLanguage ;
+    rdfs:label "Selectors Level 3"@en .
+
+selectors:htmlHost a selectors:HostLanguage ;
+    rdfs:label "HTML"@en ;
+    selectors:usesNameCase selectors:asciiCaseInsensitive .
+
+selectors:xmlHost a selectors:HostLanguage ;
+    rdfs:label "XML"@en ;
+    selectors:usesNameCase selectors:caseSensitive .
+
+selectors:sampleTree a selectors:ElementTree ;
+    rdfs:label "sample tree"@en .
+
+selectors:sampleElement a selectors:SubjectElement ;
+    rdfs:label "sample element"@en ;
+    selectors:elementIn selectors:sampleTree .
+
+selectors:sampleTypeDiv a selectors:TypeSelector ;
+    rdfs:label "div"@en .
+
+selectors:sampleTypeLi a selectors:TypeSelector ;
+    rdfs:label "li"@en .
+
+selectors:sampleTypeFoo a selectors:TypeSelector ;
+    rdfs:label "foo"@en .
+
+selectors:sampleDivSpec a selectors:Specificity ;
+    selectors:specificityA 0 ;
+    selectors:specificityB 0 ;
+    selectors:specificityC 1 .
+
+selectors:sampleDivSelector a selectors:SimpleSelectorSequence ;
+    rdfs:label "div"@en ;
+    selectors:hasComponent selectors:sampleTypeDiv ;
+    selectors:hasSpecificity selectors:sampleDivSpec .
+
+selectors:sampleId a selectors:IdSelector ;
+    rdfs:label "sample id"@en .
+
+selectors:sampleUniversal a selectors:UniversalSelector ;
+    rdfs:label "universal"@en .
+
+selectors:sampleNegation a selectors:Negation ;
+    rdfs:label "not foo"@en ;
+    selectors:hasArgument selectors:sampleTypeFoo .
+
+selectors:sampleCycle a selectors:AnPlusB ;
+    selectors:coefficient 2 ;
+    selectors:offset 0 .
+
+selectors:sampleNth a selectors:NthChild ;
+    rdfs:label "nth-child even step"@en ;
+    selectors:hasAnPlusB selectors:sampleCycle .
+
+selectors:sampleIdent a selectors:SelectorIdentifier ;
+    rdfs:label "en"@en .
+
+selectors:sampleLang a selectors:LangPseudoClass ;
+    rdfs:label "lang en"@en ;
+    selectors:hasLanguageArgument selectors:sampleIdent .
+
+selectors:sampleCombined a selectors:CombinedSelector ;
+    rdfs:label "div child li"@en ;
+    selectors:usesCombinator selectors:childCombinator ;
+    selectors:hasComponent selectors:sampleTypeDiv ;
+    selectors:hasComponent selectors:sampleTypeLi .
+
+selectors:sampleGroup a selectors:SelectorGroup ;
+    rdfs:label "div, li"@en ;
+    selectors:groupMember selectors:sampleDivSelector .
+
+selectors:sampleUserAgent a selectors:UserAgent ;
+    rdfs:label "sample user agent"@en .
+
+selectors:sampleMatch a selectors:Matching ;
+    rdfs:label "sample match"@en ;
+    selectors:matches selectors:sampleDivSelector ;
+    selectors:testedElement selectors:sampleElement .
+
+selectors:mustStateProfile a selectors:ProfileRequirement ;
+    rdfs:label "state a profile"@en .

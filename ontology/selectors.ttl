@@ -1,0 +1,773 @@
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Reference rows, before any axiom. Same decisions as the spine comment.
+# gUFO and markup: import, already on the spine. This module imports the spine only.
+# CSS 2.1, 7 June 2011: citation. https://hiltonroscoe.com/ns/gufo/css# is not imported.
+# CSS Namespaces: citation. No repository.
+# XML 1.0 Fifth Edition: same document and date as gufo-xml. T5 related,
+# different identity. alignsWith is in ontology/alignment.ttl. Not a subclass.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xml#.
+# Namespaces in XML 1.0 Third Edition: T4. No import.
+# DOM Level 3 Core: citation. https://hiltonroscoe.com/ns/gufo/dom# is not imported.
+# BCP 47 or its successor: T2. :lang() argument is not a language tag. No import.
+# HTML 4.01, HTML5, MathML 3, SVG 1.1, STTS3, Unicode, UAX #29, Flex, Yacc: citation.
+# Selectors Level 4 Working Draft 22 January 2026: recorded, not axiomatized.
+# Earlier Selectors Level 3 editions: T2 citation.
+# markup:FormalLanguage, markup:Recommendation, markup:Constraint, markup:Violation:
+# no owner axiom is false of the subclasses below. They are not redeclared.
+
+<https://hiltonroscoe.com/ns/gufo/selectors#language> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/selectors#> ;
+    rdfs:label "Selectors Level 3"@en ;
+    rdfs:comment "Recommendation module. The spine imports gUFO and markup only."@en .
+
+# --- publication and language ----------------------------------------------
+
+selectors:SelectorLanguage a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "selector language"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule-set of patterns that match elements in a tree. No owner axiom of markup:FormalLanguage is false of this class."@en .
+
+selectors:SelectorsRecommendation a owl:Class, gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "Selectors recommendation"@en ;
+    cov:clauseNumber "w3c-recommendation-06-november-2018" ;
+    rdfs:comment "Particular: object, through markup:Recommendation. Stereotype: SubKind. The W3C Recommendation that states this language. No owner axiom of markup:Recommendation is false of this class."@en .
+
+# --- the tree a selector is tested against ---------------------------------
+
+selectors:ElementTree a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "document tree"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: object. Stereotype: Kind. The tree of elements a selector is tested against. It is not an XML document: a selector tree need not have exactly one document element and exactly one document type."@en .
+
+selectors:SubjectElement a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "subject element"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: object. Stereotype: Kind. An element in a document tree that a selector represents. This owner axiom is false: an element has exactly one XML element type and is a well-formed XML element. An HTML element and a fragment element are subjects too."@en .
+
+selectors:SubjectAttribute a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:label "subject attribute"@en ;
+    cov:clauseNumber "6-3-attribute-selectors" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: Kind. An attribute of a subject element that an attribute selector tests. The XML attribute grammar is false of an attribute in a non-XML tree."@en .
+
+selectors:elementIn a owl:ObjectProperty ;
+    rdfs:label "element in"@en ;
+    rdfs:domain selectors:SubjectElement ;
+    rdfs:range selectors:ElementTree ;
+    rdfs:comment "Relates a subject element to the tree it sits in."@en .
+
+selectors:attributeOf a owl:ObjectProperty ;
+    rdfs:subPropertyOf gufo:inheresIn ;
+    rdfs:label "attribute of"@en ;
+    rdfs:domain selectors:SubjectAttribute ;
+    rdfs:range selectors:SubjectElement .
+
+# --- patterns ---------------------------------------------------------------
+
+selectors:Selector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "selector"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A chain of one or more sequences of simple selectors separated by combinators. At most one pseudo-element is appended to the last sequence."@en .
+
+selectors:SimpleSelectorSequence a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:Selector ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:hasComponent ;
+        owl:someValuesFrom [
+            a owl:Class ;
+            owl:unionOf ( selectors:TypeSelector selectors:UniversalSelector )
+        ]
+    ] ;
+    rdfs:label "simple selector sequence"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A chain of simple selectors with no combinator between them. It contains a type selector or a universal selector. Which component is first is the grammar order, not an OWL position."@en .
+
+selectors:CombinedSelector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:Selector ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:usesCombinator ;
+        owl:someValuesFrom selectors:Combinator
+    ] ;
+    owl:disjointWith selectors:SimpleSelectorSequence ;
+    rdfs:label "combined selector"@en ;
+    cov:clauseNumber "8-combinators" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A selector that uses at least one combinator. It is not a single sequence."@en .
+
+selectors:SelectorGroup a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith selectors:Selector ;
+    rdfs:label "selector group"@en ;
+    cov:clauseNumber "5-groups-of-selectors" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A comma-separated list of selectors. The group represents the union of the elements each selector represents. It is not itself one selector chain."@en .
+
+selectors:groupMember a owl:ObjectProperty ;
+    rdfs:label "group member"@en ;
+    rdfs:domain selectors:SelectorGroup ;
+    rdfs:range selectors:Selector .
+
+selectors:SimpleSelector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "simple selector"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One component of a sequence: a type selector, universal selector, attribute selector, class selector, ID selector, or pseudo-class."@en .
+
+selectors:hasComponent a owl:ObjectProperty ;
+    rdfs:label "has component"@en ;
+    rdfs:domain selectors:Selector ;
+    rdfs:range selectors:SimpleSelector .
+
+selectors:usesCombinator a owl:ObjectProperty ;
+    rdfs:label "uses combinator"@en ;
+    rdfs:domain selectors:CombinedSelector ;
+    rdfs:range selectors:Combinator .
+
+selectors:hasPseudoElement a owl:FunctionalProperty, owl:ObjectProperty ;
+    rdfs:label "has pseudo-element"@en ;
+    rdfs:domain selectors:Selector ;
+    rdfs:range selectors:PseudoElement ;
+    rdfs:comment "At most one pseudo-element is appended to a selector."@en .
+
+selectors:EmptyPattern a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith selectors:Selector ;
+    rdfs:label "empty pattern"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pattern with no sequence and no pseudo-element. It is not a selector."@en .
+
+# --- combinators and whitespace --------------------------------------------
+
+selectors:Combinator a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        selectors:descendantCombinator selectors:childCombinator
+        selectors:nextSiblingCombinator selectors:subsequentSiblingCombinator ) ] ;
+    owl:disjointWith selectors:SimpleSelector ;
+    rdfs:label "combinator"@en ;
+    cov:clauseNumber "8-combinators" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One of the four Level 3 combinators. Whitespace, greater-than, plus, and tilde."@en .
+
+selectors:descendantCombinator a selectors:Combinator ;
+    rdfs:label "descendant combinator"@en ;
+    cov:clauseNumber "8-1-descendant-combinator" ;
+    rdfs:comment "Written as a run of whitespace. The subject is an element that has the other sequence's element as an ancestor."@en .
+
+selectors:childCombinator a selectors:Combinator ;
+    rdfs:label "child combinator"@en ;
+    cov:clauseNumber "8-2-child-combinators" ;
+    rdfs:comment "Written as a greater-than sign. The subject is a child of the other sequence's element."@en .
+
+selectors:nextSiblingCombinator a selectors:Combinator ;
+    rdfs:label "next-sibling combinator"@en ;
+    cov:clauseNumber "8-3-1-next-sibling-combinator" ;
+    rdfs:comment "Written as a plus sign. The subject is the next sibling element of the other sequence's element."@en .
+
+selectors:subsequentSiblingCombinator a selectors:Combinator ;
+    rdfs:label "subsequent-sibling combinator"@en ;
+    cov:clauseNumber "8-3-2-subsequent-sibling-combinator" ;
+    rdfs:comment "Written as a tilde. The subject is a later sibling element of the other sequence's element."@en .
+
+selectors:WhitespaceCharacter a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        selectors:space selectors:tab selectors:lineFeed
+        selectors:carriageReturn selectors:formFeed ) ] ;
+    rdfs:label "whitespace character"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The five characters that count as whitespace between combinators and simple selectors. Other space-like characters do not."@en .
+
+selectors:space a selectors:WhitespaceCharacter ; rdfs:label "space"@en .
+selectors:tab a selectors:WhitespaceCharacter ; rdfs:label "tab"@en .
+selectors:lineFeed a selectors:WhitespaceCharacter ; rdfs:label "line feed"@en .
+selectors:carriageReturn a selectors:WhitespaceCharacter ; rdfs:label "carriage return"@en .
+selectors:formFeed a selectors:WhitespaceCharacter ; rdfs:label "form feed"@en .
+
+selectors:OtherSpace a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith selectors:WhitespaceCharacter ;
+    rdfs:label "other space"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A space-like character that is not selector whitespace, such as em space or ideographic space."@en .
+
+selectors:emSpace a selectors:OtherSpace ; rdfs:label "em space"@en .
+
+# --- name case and host language -------------------------------------------
+
+selectors:HostLanguage a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "host language"@en ;
+    cov:clauseNumber "3-case-sensitivity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The document language that decides element-name, attribute-name, and attribute-value case, and which attribute is the class or ID attribute."@en .
+
+selectors:NameCase a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        selectors:caseSensitive selectors:asciiCaseInsensitive ) ] ;
+    rdfs:label "name case"@en ;
+    cov:clauseNumber "3-case-sensitivity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. How a host language compares names. Selector syntax itself, inside ASCII, treats letters as equivalent except where the host language keeps its own case."@en .
+
+selectors:caseSensitive a selectors:NameCase ; rdfs:label "case-sensitive"@en .
+selectors:asciiCaseInsensitive a selectors:NameCase ; rdfs:label "ASCII case-insensitive"@en .
+
+selectors:usesNameCase a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "uses name case"@en ;
+    rdfs:domain selectors:HostLanguage ;
+    rdfs:range selectors:NameCase .
+
+# --- namespace form on a selector ------------------------------------------
+
+selectors:NamespaceForm a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        selectors:anyNamespace selectors:noNamespace selectors:defaultNamespace ) ] ;
+    rdfs:label "namespace form"@en ;
+    cov:clauseNumber "6-1-1-type-selectors-and-namespaces" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The three namespace forms written without a declared prefix: any namespace, no namespace, or the default namespace. A declared prefix is a separate token. Binding that prefix to a namespace URI is CSS Namespaces, cited and not imported."@en .
+
+selectors:anyNamespace a selectors:NamespaceForm ; rdfs:label "any namespace"@en .
+selectors:noNamespace a selectors:NamespaceForm ; rdfs:label "no namespace"@en .
+selectors:defaultNamespace a selectors:NamespaceForm ; rdfs:label "default namespace"@en .
+
+selectors:DeclaredPrefix a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith selectors:NamespaceForm ;
+    rdfs:label "declared prefix"@en ;
+    cov:clauseNumber "6-1-1-type-selectors-and-namespaces" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A prefix token on a type, universal, or attribute selector. The host language declares it. In CSS that declaration is the namespace rule of CSS Namespaces. An undeclared prefix makes the simple selector invalid."@en .
+
+selectors:namespaceForm a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "namespace form"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf (
+        selectors:TypeSelector selectors:UniversalSelector selectors:AttributeSelector ) ] ;
+    rdfs:range selectors:NamespaceForm .
+
+# --- simple selector kinds --------------------------------------------------
+
+selectors:TypeSelector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:SimpleSelector, selectors:CountsTowardC ;
+    rdfs:label "type selector"@en ;
+    cov:clauseNumber "6-1-type-selector" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A simple selector that names an element type, optionally with a namespace form or a declared prefix."@en .
+
+selectors:UniversalSelector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:SimpleSelector ;
+    owl:disjointWith selectors:CountsTowardA, selectors:CountsTowardB, selectors:CountsTowardC ;
+    rdfs:label "universal selector"@en ;
+    cov:clauseNumber "6-2-universal-selector" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A simple selector written with an asterisk as the local name. It represents any element type in the namespace form it carries. It adds nothing to specificity. When it is not the only component, the asterisk token may be omitted and this same selector is still present."@en .
+
+selectors:AttributeSelector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:SimpleSelector, selectors:CountsTowardB ;
+    rdfs:label "attribute selector"@en ;
+    cov:clauseNumber "6-3-1-attribute-presence-and-value-selectors" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A simple selector that names an arbitrary attribute and a matcher. It contributes to specificity component b."@en .
+
+selectors:ClassSelector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:SimpleSelector, selectors:CountsTowardB ;
+    rdfs:label "class selector"@en ;
+    cov:clauseNumber "6-4-class-selectors" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A simple selector for the host language's class attribute. This owner axiom is false of it: an attribute selector names an arbitrary attribute. The class selector does not, so it is not a subclass of the attribute selector."@en .
+
+selectors:IdSelector a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:SimpleSelector, selectors:CountsTowardA ;
+    owl:disjointWith selectors:CountsTowardB, selectors:CountsTowardC ;
+    rdfs:label "ID selector"@en ;
+    cov:clauseNumber "6-5-id-selectors" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A simple selector for the host language's unique identifier. It contributes to specificity component a. This owner axiom is false: an attribute selector contributes to component b."@en .
+
+selectors:PseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:SimpleSelector ;
+    rdfs:label "pseudo-class"@en ;
+    cov:clauseNumber "6-6-pseudo-classes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A simple selector that classifies an element by a state or a structural position rather than by its name or attributes."@en .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( selectors:TypeSelector selectors:UniversalSelector
+                selectors:AttributeSelector selectors:ClassSelector
+                selectors:IdSelector selectors:PseudoClass ) ] .
+
+selectors:AttributeMatcher a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        selectors:presence selectors:exactMatch selectors:includesMatch selectors:dashMatch
+        selectors:prefixMatch selectors:suffixMatch selectors:substringMatch ) ] ;
+    rdfs:label "attribute matcher"@en ;
+    cov:clauseNumber "6-3-1-attribute-presence-and-value-selectors" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. How an attribute selector compares an attribute: presence, exact value, word inclusion, dash-separated prefix, or one of the three substring matchers."@en .
+
+selectors:presence a selectors:AttributeMatcher ; rdfs:label "presence"@en .
+selectors:exactMatch a selectors:AttributeMatcher ; rdfs:label "exact value"@en .
+selectors:includesMatch a selectors:AttributeMatcher ; rdfs:label "word inclusion"@en .
+selectors:dashMatch a selectors:AttributeMatcher ; rdfs:label "dash prefix"@en .
+selectors:prefixMatch a selectors:AttributeMatcher ;
+    rdfs:label "prefix match"@en ;
+    cov:clauseNumber "6-3-2-substring-matching-attribute-selectors" .
+selectors:suffixMatch a selectors:AttributeMatcher ;
+    rdfs:label "suffix match"@en ;
+    cov:clauseNumber "6-3-2-substring-matching-attribute-selectors" .
+selectors:substringMatch a selectors:AttributeMatcher ;
+    rdfs:label "substring match"@en ;
+    cov:clauseNumber "6-3-2-substring-matching-attribute-selectors" .
+
+selectors:attributeMatcher a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "attribute matcher"@en ;
+    rdfs:domain selectors:AttributeSelector ;
+    rdfs:range selectors:AttributeMatcher .
+
+# --- specificity ------------------------------------------------------------
+
+selectors:Specificity a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "specificity"@en ;
+    cov:clauseNumber "9-calculating-a-selector-s-specificity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The triple of counts (a, b, c) for one selector. It is not a quality of an endurant. The sum of an arbitrary selector is arithmetic this ontology does not compute; the contribution of each simple-selector kind is a class."@en .
+
+selectors:specificityA a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "specificity a"@en ;
+    rdfs:domain selectors:Specificity ;
+    rdfs:range xsd:integer .
+
+selectors:specificityB a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "specificity b"@en ;
+    rdfs:domain selectors:Specificity ;
+    rdfs:range xsd:integer .
+
+selectors:specificityC a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "specificity c"@en ;
+    rdfs:domain selectors:Specificity ;
+    rdfs:range xsd:integer .
+
+selectors:hasSpecificity a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has specificity"@en ;
+    rdfs:domain selectors:Selector ;
+    rdfs:range selectors:Specificity .
+
+selectors:CountsTowardA a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith selectors:CountsTowardB, selectors:CountsTowardC ;
+    rdfs:label "counts toward a"@en ;
+    cov:clauseNumber "9-calculating-a-selector-s-specificity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pattern that adds one to specificity component a. In Level 3 that is an ID selector."@en .
+
+selectors:CountsTowardB a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith selectors:CountsTowardC ;
+    rdfs:label "counts toward b"@en ;
+    cov:clauseNumber "9-calculating-a-selector-s-specificity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pattern that adds one to specificity component b: a class selector, an attribute selector, or a pseudo-class other than negation."@en .
+
+selectors:CountsTowardC a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "counts toward c"@en ;
+    cov:clauseNumber "9-calculating-a-selector-s-specificity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pattern that adds one to specificity component c: a type selector or a pseudo-element."@en .
+
+# --- pseudo-classes ---------------------------------------------------------
+
+selectors:CountedPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:PseudoClass, selectors:CountsTowardB ;
+    rdfs:label "counted pseudo-class"@en ;
+    cov:clauseNumber "9-calculating-a-selector-s-specificity" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pseudo-class that adds one to component b. Negation is not in this class."@en .
+
+selectors:DynamicPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:CountedPseudoClass ;
+    rdfs:label "dynamic pseudo-class"@en ;
+    cov:clauseNumber "6-6-1-dynamic-pseudo-classes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pseudo-class that depends on link history or on a user action."@en .
+
+selectors:LinkPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:DynamicPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:linkPseudo selectors:visitedPseudo ) ] ;
+    rdfs:label "link pseudo-class"@en ;
+    cov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :link or :visited. The two are mutually exclusive for one element at one time."@en .
+
+selectors:linkPseudo a selectors:LinkPseudoClass ; rdfs:label ":link"@en .
+selectors:visitedPseudo a selectors:LinkPseudoClass ; rdfs:label ":visited"@en .
+
+selectors:UserActionPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:DynamicPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        selectors:hoverPseudo selectors:activePseudo selectors:focusPseudo ) ] ;
+    rdfs:label "user action pseudo-class"@en ;
+    cov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :hover, :active, or :focus."@en .
+
+selectors:hoverPseudo a selectors:UserActionPseudoClass ; rdfs:label ":hover"@en .
+selectors:activePseudo a selectors:UserActionPseudoClass ; rdfs:label ":active"@en .
+selectors:focusPseudo a selectors:UserActionPseudoClass ; rdfs:label ":focus"@en .
+
+selectors:TargetPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:CountedPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:targetPseudo ) ] ;
+    rdfs:label "target pseudo-class"@en ;
+    cov:clauseNumber "6-6-2-the-target-pseudo-class-target" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :target, the element identified by the document fragment."@en .
+
+selectors:targetPseudo a selectors:TargetPseudoClass ; rdfs:label ":target"@en .
+
+selectors:SelectorIdentifier a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "selector identifier"@en ;
+    cov:clauseNumber "6-6-3-the-language-pseudo-class-lang" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A non-empty identifier token used as a selector argument. Character-level escaping is the CSS 2.1 identifier rule, cited and not copied. This token need not be a valid language name, so it is not a BCP 47 language tag."@en .
+
+selectors:LangPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:CountedPseudoClass ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:hasLanguageArgument ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass selectors:SelectorIdentifier
+    ] ;
+    rdfs:label "language pseudo-class"@en ;
+    cov:clauseNumber "6-6-3-the-language-pseudo-class-lang" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :lang(C). C is compared to the element's language value, case-insensitively in ASCII, either as an exact match or as a prefix before a hyphen. C need not be a valid language name."@en .
+
+selectors:hasLanguageArgument a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has language argument"@en ;
+    rdfs:domain selectors:LangPseudoClass ;
+    rdfs:range selectors:SelectorIdentifier .
+
+selectors:UiStatePseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:CountedPseudoClass ;
+    rdfs:label "UI state pseudo-class"@en ;
+    cov:clauseNumber "6-6-4-the-ui-element-states-pseudo-classes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pseudo-class for a user-interface state of an element."@en .
+
+selectors:EnabledState a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:UiStatePseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:enabledPseudo selectors:disabledPseudo ) ] ;
+    rdfs:label "enabled state"@en ;
+    cov:clauseNumber "6-6-4-1-the-enabled-and-disabled-pseudo-classes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :enabled or :disabled. An element is not both."@en .
+
+selectors:enabledPseudo a selectors:EnabledState ; rdfs:label ":enabled"@en .
+selectors:disabledPseudo a selectors:EnabledState ; rdfs:label ":disabled"@en .
+
+selectors:CheckedState a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:UiStatePseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:checkedPseudo ) ] ;
+    rdfs:label "checked state"@en ;
+    cov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :checked."@en .
+
+selectors:checkedPseudo a selectors:CheckedState ; rdfs:label ":checked"@en .
+
+selectors:IndeterminateState a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:UiStatePseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:indeterminatePseudo ) ] ;
+    rdfs:label "indeterminate state"@en ;
+    cov:clauseNumber "6-6-4-3-the-indeterminate-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :indeterminate."@en .
+
+selectors:indeterminatePseudo a selectors:IndeterminateState ; rdfs:label ":indeterminate"@en .
+
+selectors:StructuralPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:CountedPseudoClass ;
+    rdfs:label "structural pseudo-class"@en ;
+    cov:clauseNumber "6-6-5-structural-pseudo-classes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A pseudo-class that uses the element's position in the tree. The root element can match these classes."@en .
+
+selectors:AnPlusB a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "an+b"@en ;
+    cov:clauseNumber "6-6-5-2-nth-child-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The integer cycle an+b that a structural pseudo-class takes. The character microsyntax of that argument is the grammar's expression, not a second class of numbers."@en .
+
+selectors:coefficient a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "coefficient"@en ;
+    rdfs:domain selectors:AnPlusB ;
+    rdfs:range xsd:integer .
+
+selectors:offset a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:label "offset"@en ;
+    rdfs:domain selectors:AnPlusB ;
+    rdfs:range xsd:integer .
+
+selectors:hasAnPlusB a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has an+b"@en ;
+    rdfs:range selectors:AnPlusB .
+
+selectors:NthChild a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:hasAnPlusB ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass selectors:AnPlusB
+    ] ;
+    rdfs:label ":nth-child"@en ;
+    cov:clauseNumber "6-6-5-2-nth-child-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :nth-child(an+b), counting elements among all sibling elements."@en .
+
+selectors:NthLastChild a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:hasAnPlusB ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass selectors:AnPlusB
+    ] ;
+    rdfs:label ":nth-last-child"@en ;
+    cov:clauseNumber "6-6-5-3-nth-last-child-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :nth-last-child(an+b), counting from the last sibling."@en .
+
+selectors:NthOfType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:hasAnPlusB ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass selectors:AnPlusB
+    ] ;
+    rdfs:label ":nth-of-type"@en ;
+    cov:clauseNumber "6-6-5-4-nth-of-type-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :nth-of-type(an+b), counting siblings of the same element type."@en .
+
+selectors:NthLastOfType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:hasAnPlusB ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass selectors:AnPlusB
+    ] ;
+    rdfs:label ":nth-last-of-type"@en ;
+    cov:clauseNumber "6-6-5-5-nth-last-of-type-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :nth-last-of-type(an+b), counting same-type siblings from the end."@en .
+
+selectors:RootPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:rootPseudo ) ] ;
+    rdfs:label ":root"@en ;
+    cov:clauseNumber "6-6-5-1-root-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :root, the document's root element."@en .
+
+selectors:rootPseudo a selectors:RootPseudoClass ; rdfs:label ":root"@en .
+
+selectors:FirstChild a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:firstChildPseudo ) ] ;
+    rdfs:label ":first-child"@en ;
+    cov:clauseNumber "6-6-5-6-first-child-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :first-child. It matches the same elements as :nth-child(1) and is a different pattern."@en .
+
+selectors:firstChildPseudo a selectors:FirstChild ; rdfs:label ":first-child"@en .
+
+selectors:LastChild a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:lastChildPseudo ) ] ;
+    rdfs:label ":last-child"@en ;
+    cov:clauseNumber "6-6-5-7-last-child-pseudo-class" .
+
+selectors:lastChildPseudo a selectors:LastChild ; rdfs:label ":last-child"@en .
+
+selectors:FirstOfType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:firstOfTypePseudo ) ] ;
+    rdfs:label ":first-of-type"@en ;
+    cov:clauseNumber "6-6-5-8-first-of-type-pseudo-class" .
+
+selectors:firstOfTypePseudo a selectors:FirstOfType ; rdfs:label ":first-of-type"@en .
+
+selectors:LastOfType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:lastOfTypePseudo ) ] ;
+    rdfs:label ":last-of-type"@en ;
+    cov:clauseNumber "6-6-5-9-last-of-type-pseudo-class" .
+
+selectors:lastOfTypePseudo a selectors:LastOfType ; rdfs:label ":last-of-type"@en .
+
+selectors:OnlyChild a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:onlyChildPseudo ) ] ;
+    rdfs:label ":only-child"@en ;
+    cov:clauseNumber "6-6-5-10-only-child-pseudo-class" .
+
+selectors:onlyChildPseudo a selectors:OnlyChild ; rdfs:label ":only-child"@en .
+
+selectors:OnlyOfType a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:onlyOfTypePseudo ) ] ;
+    rdfs:label ":only-of-type"@en ;
+    cov:clauseNumber "6-6-5-11-only-of-type-pseudo-class" .
+
+selectors:onlyOfTypePseudo a selectors:OnlyOfType ; rdfs:label ":only-of-type"@en .
+
+selectors:EmptyPseudoClass a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:StructuralPseudoClass ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf ( selectors:emptyPseudo ) ] ;
+    rdfs:label ":empty"@en ;
+    cov:clauseNumber "6-6-5-12-empty-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :empty, an element with no element children and no text."@en .
+
+selectors:emptyPseudo a selectors:EmptyPseudoClass ; rdfs:label ":empty"@en .
+
+selectors:Negation a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf selectors:PseudoClass ;
+    owl:disjointWith selectors:CountsTowardA, selectors:CountsTowardB, selectors:CountsTowardC ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty selectors:hasArgument ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass [
+            a owl:Class ;
+            owl:intersectionOf (
+                selectors:SimpleSelector
+                [ a owl:Class ; owl:complementOf selectors:Negation ]
+            )
+        ]
+    ] ;
+    rdfs:label "negation"@en ;
+    cov:clauseNumber "6-6-7-the-negation-pseudo-class" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. :not(X), where X is one simple selector and is not itself a negation. A pseudo-element is not a simple selector, so it is not an argument. The negation pattern adds nothing to specificity. Its argument still counts."@en .
+
+selectors:hasArgument a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:label "has argument"@en ;
+    rdfs:domain selectors:Negation ;
+    rdfs:range [
+        a owl:Class ;
+        owl:intersectionOf (
+            selectors:SimpleSelector
+            [ a owl:Class ; owl:complementOf selectors:Negation ]
+        )
+    ] .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    selectors:LinkPseudoClass selectors:UserActionPseudoClass selectors:TargetPseudoClass
+    selectors:LangPseudoClass selectors:EnabledState selectors:CheckedState
+    selectors:IndeterminateState selectors:RootPseudoClass
+    selectors:NthChild selectors:NthLastChild selectors:NthOfType selectors:NthLastOfType
+    selectors:FirstChild selectors:LastChild selectors:FirstOfType selectors:LastOfType
+    selectors:OnlyChild selectors:OnlyOfType selectors:EmptyPseudoClass selectors:Negation
+  ) ] .
+
+# --- pseudo-elements --------------------------------------------------------
+
+selectors:PseudoElement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual, selectors:CountsTowardC ;
+    owl:disjointWith selectors:SimpleSelector, selectors:CountsTowardA, selectors:CountsTowardB ;
+    rdfs:subClassOf [ a owl:Class ; owl:oneOf (
+        selectors:firstLine selectors:firstLetter selectors:before selectors:after ) ] ;
+    rdfs:label "pseudo-element"@en ;
+    cov:clauseNumber "7-pseudo-elements" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. A part of an element that is not itself an element: the first line, the first letter, or generated before or after content. It is not a simple selector. One selector carries at most one. The double-colon spelling and the legacy single-colon spelling name the same four individuals."@en .
+
+selectors:firstLine a selectors:PseudoElement ;
+    rdfs:label "::first-line"@en ;
+    cov:clauseNumber "7-1-the-first-line-pseudo-element" .
+selectors:firstLetter a selectors:PseudoElement ;
+    rdfs:label "::first-letter"@en ;
+    cov:clauseNumber "7-2-the-first-letter-pseudo-element" .
+selectors:before a selectors:PseudoElement ;
+    rdfs:label "::before"@en ;
+    cov:clauseNumber "7-4-the-before-and-after-pseudo-elements" .
+selectors:after a selectors:PseudoElement ;
+    rdfs:label "::after"@en ;
+    cov:clauseNumber "7-4-the-before-and-after-pseudo-elements" .
+
+# --- profiles, conformance, matching ----------------------------------------
+
+selectors:SelectorProfile a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "selector profile"@en ;
+    cov:clauseNumber "11-profiles" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The subset of this language that a reusing specification accepts, together with the local meaning of that subset. The example profiles in the recommendation are illustrations, not further normative subsets."@en .
+
+selectors:ProfileRequirement a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "profile requirement"@en ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. The rule that a specification which reuses Selectors states a profile. No owner axiom of markup:Constraint is false of this class."@en .
+
+selectors:UserAgent a owl:Class, gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    owl:disjointWith selectors:Matching ;
+    rdfs:label "user agent"@en ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    rdfs:comment "Particular: object. Stereotype: Kind. A program that implements selectors. The test of one selector is an event, not this program."@en .
+
+selectors:Matching a owl:Class, gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "matching"@en ;
+    cov:clauseNumber "4-selector-syntax" ;
+    rdfs:comment "An event in which a user agent tests one selector against one element in a document tree."@en .
+
+selectors:matches a owl:ObjectProperty ;
+    rdfs:label "matches"@en ;
+    rdfs:domain selectors:Matching ;
+    rdfs:range selectors:Selector .
+
+selectors:testedElement a owl:ObjectProperty ;
+    rdfs:label "tested element"@en ;
+    rdfs:domain selectors:Matching ;
+    rdfs:range selectors:SubjectElement .
+
+selectors:InvalidSelector a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "invalid selector"@en ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    rdfs:comment "Particular: situation. Stereotype: SituationType. A situation in which a pattern is not a selector because parsing failed: an unrecognized token, a token in the wrong place, an invalid simple selector, an invalid combinator, or an undeclared namespace prefix. A group that contains an invalid selector is invalid."@en .
+
+selectors:UndeclaredPrefix a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf selectors:InvalidSelector ;
+    rdfs:label "undeclared prefix"@en ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    rdfs:comment "Particular: situation. Stereotype: SituationType. A simple selector uses a prefix the host language has not declared."@en .
+
+selectors:DeviceLimitation a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    owl:disjointWith selectors:Nonconformance ;
+    rdfs:label "device limitation"@en ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    rdfs:comment "Particular: situation. Stereotype: SituationType. A device cannot implement some part of the language, for example a non-interactive device and the dynamic pseudo-classes. That situation is not nonconformance."@en .
+
+selectors:Nonconformance a owl:Class, gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "nonconformance"@en ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    rdfs:comment "Particular: situation. Stereotype: SituationType. A user agent or a reusing specification fails a requirement of this recommendation. A device limitation is not this situation."@en .
+
+# --- grammar productions ----------------------------------------------------
+
+selectors:Production a owl:Class, gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "production"@en ;
+    cov:clauseNumber "10-1-grammar" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: AbstractIndividualType. One production of the selector grammar. The grammar is LL(1) and locally LL(2). The character scanner that feeds it is not an OWL class."@en .
+
+selectors:prodSelectorsGroup a selectors:Production ; rdfs:label "selectors_group"@en .
+selectors:prodSelector a selectors:Production ; rdfs:label "selector"@en .
+selectors:prodCombinator a selectors:Production ; rdfs:label "combinator"@en .
+selectors:prodSimpleSelectorSequence a selectors:Production ; rdfs:label "simple_selector_sequence"@en .
+selectors:prodTypeSelector a selectors:Production ; rdfs:label "type_selector"@en .
+selectors:prodNamespacePrefix a selectors:Production ; rdfs:label "namespace_prefix"@en .
+selectors:prodElementName a selectors:Production ; rdfs:label "element_name"@en .
+selectors:prodUniversal a selectors:Production ; rdfs:label "universal"@en .
+selectors:prodClass a selectors:Production ; rdfs:label "class"@en .
+selectors:prodAttrib a selectors:Production ; rdfs:label "attrib"@en .
+selectors:prodPseudo a selectors:Production ; rdfs:label "pseudo"@en .
+selectors:prodFunctionalPseudo a selectors:Production ; rdfs:label "functional_pseudo"@en .
+selectors:prodExpression a selectors:Production ; rdfs:label "expression"@en .
+selectors:prodNegation a selectors:Production ; rdfs:label "negation"@en .
+selectors:prodNegationArg a selectors:Production ; rdfs:label "negation_arg"@en .
+
+selectors:TypeSelector owl:disjointWith selectors:UniversalSelector .
+selectors:ClassSelector owl:disjointWith selectors:AttributeSelector .

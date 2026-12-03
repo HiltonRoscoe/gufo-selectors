@@ -1,0 +1,223 @@
+FILE references/rec-selectors-3-20181106.html
+SECTIONS
+selectors-level-3		Selectors Level 3
+w3c-recommendation-06-november-2018	selectors-level-3	W3C Recommendation 06 November 2018
+abstract	selectors-level-3	Abstract
+status-of-this-document	selectors-level-3	Status of this document
+w3c_process_revision	selectors-level-3	Table of contents
+1-introduction	selectors-level-3	 1.  Introduction
+1-1-dependencies	1-introduction	 1.1.  Dependencies
+1-2-terminology	1-introduction	 1.2.  Terminology
+1-3-changes-from-css2	1-introduction	 1.3.  Changes from CSS2
+2-selectors	selectors-level-3	 2.  Selectors
+3-case-sensitivity	selectors-level-3	 3.  Case sensitivity
+4-selector-syntax	selectors-level-3	 4.  Selector syntax
+5-groups-of-selectors	selectors-level-3	 5.  Groups of selectors
+6-simple-selectors	selectors-level-3	 6.  Simple selectors
+6-1-type-selector	6-simple-selectors	 6.1.  Type selector
+6-1-1-type-selectors-and-namespaces	6-1-type-selector	 6.1.1.  Type selectors and    namespaces
+6-2-universal-selector	6-simple-selectors	 6.2.  Universal selector
+6-2-1-universal-selector-and-namespaces	6-2-universal-selector	 6.2.1.  Universal selector and    namespaces
+6-3-attribute-selectors	6-simple-selectors	 6.3.  Attribute    selectors
+6-3-1-attribute-presence-and-value-selectors	6-3-attribute-selectors	 6.3.1.  Attribute    presence and value selectors
+6-3-2-substring-matching-attribute-selectors	6-3-attribute-selectors	 6.3.2.  Substring    matching attribute selectors
+6-3-3-attribute-selectors-and-namespaces	6-3-attribute-selectors	 6.3.3.  Attribute selectors and    namespaces
+6-3-4-default-attribute-values-in-dtds	6-3-attribute-selectors	 6.3.4.  Default attribute values    in DTDs
+6-4-class-selectors	6-simple-selectors	 6.4.  Class selectors
+6-5-id-selectors	6-simple-selectors	 6.5.  ID selectors
+6-6-pseudo-classes	6-simple-selectors	 6.6.  Pseudo-classes
+6-6-1-dynamic-pseudo-classes	6-6-pseudo-classes	 6.6.1.  Dynamic    pseudo-classes
+6-6-1-1-the-link-pseudo-classes-link-and-visited	6-6-1-dynamic-pseudo-classes	 6.6.1.1.     The  link pseudo-classes: :link and :visited 
+6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus	6-6-1-dynamic-pseudo-classes	 6.6.1.2.     The  user action pseudo-classes :hover,    :active, and :focus 
+6-6-2-the-target-pseudo-class-target	6-6-pseudo-classes	 6.6.2.  The target    pseudo-class :target
+6-6-3-the-language-pseudo-class-lang	6-6-pseudo-classes	 6.6.3.  The language    pseudo-class :lang
+6-6-4-the-ui-element-states-pseudo-classes	6-6-pseudo-classes	 6.6.4.  The UI element states    pseudo-classes
+6-6-4-1-the-enabled-and-disabled-pseudo-classes	6-6-4-the-ui-element-states-pseudo-classes	 6.6.4.1.  The :enabled and    :disabled pseudo-classes
+6-6-4-2-the-checked-pseudo-class	6-6-4-the-ui-element-states-pseudo-classes	 6.6.4.2.  The :checked pseudo-class
+6-6-4-3-the-indeterminate-pseudo-class	6-6-4-the-ui-element-states-pseudo-classes	 6.6.4.3.  The :indeterminate    pseudo-class
+6-6-5-structural-pseudo-classes	6-6-pseudo-classes	 6.6.5.  Structural    pseudo-classes
+6-6-5-1-root-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.1.  :root pseudo-class
+6-6-5-2-nth-child-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.2.  :nth-child()    pseudo-class
+6-6-5-3-nth-last-child-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.3.     :nth-last-child() pseudo-class
+6-6-5-4-nth-of-type-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.4.  :nth-of-type()    pseudo-class
+6-6-5-5-nth-last-of-type-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.5.     :nth-last-of-type() pseudo-class
+6-6-5-6-first-child-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.6.  :first-child    pseudo-class
+6-6-5-7-last-child-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.7.  :last-child    pseudo-class
+6-6-5-8-first-of-type-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.8.     :first-of-type pseudo-class
+6-6-5-9-last-of-type-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.9.  :last-of-type    pseudo-class
+6-6-5-10-only-child-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.10.  :only-child    pseudo-class
+6-6-5-11-only-of-type-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.11.  :only-of-type    pseudo-class
+6-6-5-12-empty-pseudo-class	6-6-5-structural-pseudo-classes	 6.6.5.12.  :empty pseudo-class
+6-6-6-blank	6-6-pseudo-classes	 6.6.6.  Blank
+6-6-7-the-negation-pseudo-class	6-6-pseudo-classes	 6.6.7.  The negation pseudo-class
+7-pseudo-elements	selectors-level-3	 7.  Pseudo-elements
+7-1-the-first-line-pseudo-element	7-pseudo-elements	 7.1.  The ::first-line    pseudo-element
+7-1-1-first-formatted-line-definition-in-css	7-1-the-first-line-pseudo-element	 7.1.1.  First formatted    line definition in CSS
+7-2-the-first-letter-pseudo-element	7-pseudo-elements	 7.2.  The ::first-letter    pseudo-element
+7-2-1-application-in-css	7-2-the-first-letter-pseudo-element	 7.2.1.  Application in    CSS
+7-3-blank	7-pseudo-elements	 7.3.  Blank
+7-4-the-before-and-after-pseudo-elements	7-pseudo-elements	 7.4.  The ::before and ::after    pseudo-elements
+8-combinators	selectors-level-3	 8.  Combinators
+8-1-descendant-combinator	8-combinators	 8.1.  Descendant    combinator
+8-2-child-combinators	8-combinators	 8.2.  Child combinators
+8-3-sibling-combinators	8-combinators	 8.3.  Sibling    combinators
+8-3-1-next-sibling-combinator	8-3-sibling-combinators	 8.3.1.     Next-sibling combinator
+8-3-2-subsequent-sibling-combinator	8-3-sibling-combinators	 8.3.2.     Subsequent-sibling combinator
+9-calculating-a-selector-s-specificity	selectors-level-3	 9.  Calculating a selector's    specificity
+10-the-grammar-of-selectors	selectors-level-3	 10.  The grammar of Selectors
+10-1-grammar	10-the-grammar-of-selectors	 10.1.  Grammar
+10-2-lexical-scanner	10-the-grammar-of-selectors	 10.2.  Lexical scanner
+11-profiles	selectors-level-3	 11.  Profiles
+12-conformance-and-requirements	selectors-level-3	 12.  Conformance and    requirements
+13-tests	selectors-level-3	 13.  Tests
+14-acknowledgements	selectors-level-3	 14.  Acknowledgements
+15-references	selectors-level-3	 15.  References
+15-1-normative-references	15-references	 15.1.  Normative    References
+15-2-informative-references	15-references	 15.2.  Informative    References
+15-3-changes	15-references	 15.3.  Changes
+PRODUCTIONS
+PROVISIONS
+FILE references/wd-selectors-4-20260122.html
+SECTIONS
+title		Selectors Level 4
+abstract	title	 Abstract 
+sotd	title	 Status of this document 
+contents	title	Table of Contents
+context	title	 1.    Introduction   
+placement	context	 1.1.   Module Interactions   
+overview	title	 2.    Selectors Overview   
+syntax	title	 3.    Selector Syntax and Structure   
+structure	syntax	 3.1.    Structure and Terminology   
+data-model	syntax	 3.2.    Data Model   
+featureless-elements	data-model	 3.2.1.    Featureless Elements   
+scoping	syntax	 3.3.    Scoped Selectors   
+relative	syntax	 3.4.    Relative Selectors   
+pseudo-classes	syntax	 3.5.    Pseudo-classes   
+pseudo-elements	syntax	 3.6.   Pseudo-elements   
+pseudo-element-syntax	pseudo-elements	 3.6.1.    Syntax   
+pseudo-element-attachment	pseudo-elements	 3.6.2.    Binding to the Document Tree   
+pseudo-element-states	pseudo-elements	 3.6.3.    Pseudo-classing Pseudo-elements   
+sub-pseudo-elements	pseudo-elements	 3.6.4.    Sub-pseudo-elements   
+pseudo-element-structure	pseudo-elements	 3.6.5.    Internal Structure   
+case-sensitive	syntax	 3.7.    Characters and case sensitivity   
+namespaces	syntax	 3.8.    Declaring Namespace Prefixes   
+invalid	syntax	 3.9.    Invalid Selectors and Error Handling   
+legacy-aliasing	syntax	 3.10.    Legacy Aliases   
+logical-combination	title	 4.    Logical Combinations   
+grouping	logical-combination	 4.1.    Selector Lists   
+matches	logical-combination	 4.2.    The Matches-Any Pseudo-class:  :is()    
+negation	logical-combination	 4.3.    The Negation (Matches-None) Pseudo-class:  :not()    
+zero-matches	logical-combination	 4.4.    The Specificity-adjustment Pseudo-class:  :where()    
+relational	logical-combination	 4.5.    The Relational Pseudo-class:  :has()    
+elemental-selectors	title	 5.    Elemental selectors   
+type-selectors	elemental-selectors	 5.1.    Type (tag name) selector   
+the-universal-selector	elemental-selectors	 5.2.    Universal selector    
+type-nmsp	elemental-selectors	 5.3.    Namespaces in Elemental Selectors   
+the-defined-pseudo	elemental-selectors	 5.4.    The Defined Pseudo-class:  :defined    
+attribute-selectors	title	 6.    Attribute selectors   
+attribute-representation	attribute-selectors	 6.1.    Attribute presence and value selectors   
+attribute-substrings	attribute-selectors	 6.2.    Substring matching attribute selectors   
+attribute-case	attribute-selectors	 6.3.    Case-sensitivity   
+attrnmsp	attribute-selectors	 6.4.    Attribute selectors and namespaces   
+def-values	attribute-selectors	 6.5.    Default attribute values in DTDs   
+class-html	attribute-selectors	 6.6.    Class selectors   
+id-selectors	attribute-selectors	 6.7.    ID selectors   
+linguistic-pseudos	title	 7.    Linguistic Pseudo-classes   
+the-dir-pseudo	linguistic-pseudos	 7.1.    The Directionality Pseudo-class:  :dir()    
+the-lang-pseudo	linguistic-pseudos	 7.2.    The Language Pseudo-class:  :lang()    
+location	title	 8.    Location Pseudo-classes   
+the-any-link-pseudo	location	 8.1.    The Hyperlink Pseudo-class:  :any-link    
+link	location	 8.2.    The Link History Pseudo-classes:  :link  and  :visited    
+the-target-pseudo	location	 8.3.    The Target Pseudo-class:  :target    
+the-scope-pseudo	location	 8.4.    The Reference Element Pseudo-class:  :scope    
+useraction-pseudos	title	 9.    User Action Pseudo-classes   
+the-hover-pseudo	useraction-pseudos	 9.1.    The Pointer Hover Pseudo-class:  :hover    
+the-active-pseudo	useraction-pseudos	 9.2.    The Activation Pseudo-class:  :active    
+the-focus-pseudo	useraction-pseudos	 9.3.    The Input Focus Pseudo-class:  :focus    
+the-focus-visible-pseudo	useraction-pseudos	 9.4.        The Focus-Indicated Pseudo-class:  :focus-visible    
+the-focus-within-pseudo	useraction-pseudos	 9.5.    The Focus Container Pseudo-class:  :focus-within    
+resource-pseudos	title	 10.    Resource State Pseudo-classes   
+video-state	resource-pseudos	 10.1.    Media Playback State: the  :playing ,  :paused , and  :seeking  pseudo-classes   
+media-loading-state	resource-pseudos	 10.2.    Media Loading State: the  :buffering  and  :stalled  pseudo-classes   
+sound-state	resource-pseudos	 10.3.    Sound State: the  :muted  and  :volume-locked  pseudo-classes   
+display-state-pseudos	title	 11.    Element Display State Pseudo-classes   
+open-state	display-state-pseudos	 11.1.    Collapse State: the  :open  pseudo-class   
+popover-open-state	display-state-pseudos	 11.2.    Popover State: the  :popover-open  pseudo-class   
+modal-state	display-state-pseudos	 11.3.    Modal (Exclusive Interaction) State: the  :modal  pseudo-class   
+fullscreen-state	display-state-pseudos	 11.4.    Fullscreen Presentation State: the  :fullscreen  pseudo-class   
+pip-state	display-state-pseudos	 11.5.    Picture-in-Picture Presentation State: the  :picture-in-picture  pseudo-class   
+input-pseudos	title	 12.    The Input Pseudo-classes   
+input-states	input-pseudos	 12.1.    Input Control States   
+enableddisabled	input-states	 12.1.1.    The  :enabled  and  :disabled  Pseudo-classes   
+rw-pseudos	input-states	 12.1.2.    The Mutability Pseudo-classes:  :read-only  and  :read-write    
+placeholder	input-states	 12.1.3.    The Placeholder-shown Pseudo-class:  :placeholder-shown    
+autofill	input-states	 12.1.4.    The Automatic Input Pseudo-class:  :autofill    
+the-default-pseudo	input-states	 12.1.5.    The Default-option Pseudo-class:  :default    
+input-value-states	input-pseudos	 12.2.    Input Value States   
+checked	input-value-states	 12.2.1.      The Selected-option Pseudo-classes:  :checked ,  :unchecked , and  :indeterminate    
+ui-validity	input-pseudos	 12.3.    Input Value-checking   
+validity-pseudos	ui-validity	 12.3.1.    The Validity Pseudo-classes:  :valid  and  :invalid    
+range-pseudos	ui-validity	 12.3.2.    The Range Pseudo-classes:  :in-range  and  :out-of-range    
+opt-pseudos	ui-validity	 12.3.3.    The Optionality Pseudo-classes:  :required  and  :optional    
+user-pseudos	ui-validity	 12.3.4.    The User-interaction Pseudo-classes:  :user-valid  and  :user-invalid    
+structural-pseudos	title	 13.    Tree-Structural pseudo-classes   
+the-root-pseudo	structural-pseudos	 13.1.     :root  pseudo-class   
+the-empty-pseudo	structural-pseudos	 13.2.     :empty  pseudo-class   
+child-index	structural-pseudos	 13.3.    Child-indexed Pseudo-classes   
+the-nth-child-pseudo	child-index	 13.3.1.     :nth-child()  pseudo-class   
+the-nth-last-child-pseudo	child-index	 13.3.2.     :nth-last-child()  pseudo-class   
+the-first-child-pseudo	child-index	 13.3.3.     :first-child  pseudo-class   
+the-last-child-pseudo	child-index	 13.3.4.     :last-child  pseudo-class   
+the-only-child-pseudo	child-index	 13.3.5.     :only-child  pseudo-class   
+typed-child-index	structural-pseudos	 13.4.    Typed Child-indexed Pseudo-classes   
+the-nth-of-type-pseudo	typed-child-index	 13.4.1.     :nth-of-type()  pseudo-class   
+the-nth-last-of-type-pseudo	typed-child-index	 13.4.2.     :nth-last-of-type()  pseudo-class   
+the-first-of-type-pseudo	typed-child-index	 13.4.3.     :first-of-type  pseudo-class   
+the-last-of-type-pseudo	typed-child-index	 13.4.4.     :last-of-type  pseudo-class   
+the-only-of-type-pseudo	typed-child-index	 13.4.5.     :only-of-type  pseudo-class   
+combinators	title	 14.    Combinators   
+descendant-combinators	combinators	 14.1.    Descendant combinator (   )   
+child-combinators	combinators	 14.2.    Child combinator ( > )   
+adjacent-sibling-combinators	combinators	 14.3.    Next-sibling combinator ( + )   
+general-sibling-combinators	combinators	 14.4.    Subsequent-sibling combinator ( ~ )   
+specificity-rules	title	 15.    Calculating a selector’s specificity   
+grammar	title	 16.      Grammar   
+forgiving-selector	grammar	 16.1.     <forgiving-selector-list>  and  <forgiving-relative-selector-list>    
+api-hooks	title	 17.    API Hooks   
+parse-selector	api-hooks	 17.1.    Parse A Selector   
+parse-relative-selector	api-hooks	 17.2.    Parse A Relative Selector   
+match-against-element	api-hooks	 17.3.    Match a Selector Against an Element   
+match-against-pseudo-element	api-hooks	 17.4.    Match a Selector Against a Pseudo-element   
+match-against-tree	api-hooks	 17.5.    Match a Selector Against a Tree   
+dom-mapping	title	  Appendix A: Guidance on Mapping Source Documents & Data to an Element Tree   
+compat	title	  Appendix B: Obsolete but Required  -webkit-  Parsing Quirks for Web Compat   
+visited-privacy	title	  Appendix C: Example Privacy-Preserving  :visited  Restrictions   
+changes	title	 18.    Changes   
+changes-2022-11	changes	 18.1.    Changes since the 11 November 2022 Working Draft   
+changes-2022-05	changes	 18.2.    Changes since the 7 May 2022 Working Draft   
+changes-2018-11	changes	 18.3.    Changes since the 21 November 2018 Working Draft   
+changes-2018-02	changes	 18.4.    Changes since the 2 February 2018 Working Draft   
+changes-2013	changes	 18.5.    Changes since the 2 May 2013 Working Draft   
+changes-2012	changes	 18.6.    Changes since the 23 August 2012 Working Draft   
+changes-2011	changes	 18.7.    Changes since the 29 September 2011 Working Draft   
+changes-level-3	changes	 18.8.    Changes Since Level 3   
+acknowledgements	title	 19.    Acknowledgements   
+privacy	title	 Privacy Considerations   
+security	title	 Security Considerations   
+w3c-conformance	title	  Conformance   
+w3c-conventions	w3c-conformance	  Document conventions   
+w3c-conformance-classes	w3c-conformance	  Conformance classes   
+w3c-partial	w3c-conformance	  Partial implementations   
+w3c-conform-future-proofing	w3c-partial	  Implementations of Unstable and Proprietary Features   
+w3c-testing	w3c-conformance	  Non-experimental implementations   
+index	title	 Index   
+index-defined-here	index	 Terms defined by this specification   
+index-defined-elsewhere	index	 Terms defined by reference   
+references	title	 References   
+normative	references	 Normative References   
+informative	references	 Informative References   
+issues-index	title	 Issues Index   
+PRODUCTIONS
+PROVISIONS
+w3c-conventions	MUST	The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “MAY”, and “OPTIONAL” in the normative parts of this document are to be interpreted as described in RFC 2119.
+w3c-conventions	MUST	Advisements are normative sections styled to evoke special attention and are set apart from other normative text with <strong class="advisement"> , like this: UAs MUST provide an accessible alternative.

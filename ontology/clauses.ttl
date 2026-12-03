@@ -1,0 +1,1924 @@
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#clauses> a owl:Ontology ;
+    dc:title "Selectors clause manifest"@en ;
+    rdfs:comment "Section ids are the extractor ids of the pinned Recommendation and the pinned Level 4 Working Draft. Leaf ids are those with no child section, plus a Level 3 parent whose opening states a definition. The Level 4 abstract clause number is prefixed because both editions use the id abstract. Not part of the reasoned ontology."@en .
+
+selectors:Clause-selectors-level-3 a cov:Clause ;
+    cov:clauseNumber "selectors-level-3" ;
+    cov:clauseTitle "Selectors Level 3"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "Selectors Level 3"@en .
+
+selectors:Clause-w3c-recommendation-06-november-2018 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-06-november-2018" ;
+    cov:clauseTitle "W3C Recommendation 06 November 2018"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "W3C Recommendation 06 November 2018"@en .
+
+selectors:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "Abstract"@en .
+
+selectors:Clause-status-of-this-document a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of this document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "Status of this document"@en .
+
+selectors:Clause-w3c_process_revision a cov:Clause ;
+    cov:clauseNumber "w3c_process_revision" ;
+    cov:clauseTitle "Table of contents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "Table of contents"@en .
+
+selectors:Clause-1-introduction a cov:Clause ;
+    cov:clauseNumber "1-introduction" ;
+    cov:clauseTitle " 1.  Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "1. Introduction"@en .
+
+selectors:Clause-1-1-dependencies a cov:Clause ;
+    cov:clauseNumber "1-1-dependencies" ;
+    cov:clauseTitle " 1.1.  Dependencies"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-1-introduction ;
+    rdfs:label "1.1. Dependencies"@en .
+
+selectors:Clause-1-2-terminology a cov:Clause ;
+    cov:clauseNumber "1-2-terminology" ;
+    cov:clauseTitle " 1.2.  Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-1-introduction ;
+    rdfs:label "1.2. Terminology"@en .
+
+selectors:Clause-1-3-changes-from-css2 a cov:Clause ;
+    cov:clauseNumber "1-3-changes-from-css2" ;
+    cov:clauseTitle " 1.3.  Changes from CSS2"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-1-introduction ;
+    rdfs:label "1.3. Changes from CSS2"@en .
+
+selectors:Clause-2-selectors a cov:Clause ;
+    cov:clauseNumber "2-selectors" ;
+    cov:clauseTitle " 2.  Selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "2. Selectors"@en .
+
+selectors:Clause-3-case-sensitivity a cov:Clause ;
+    cov:clauseNumber "3-case-sensitivity" ;
+    cov:clauseTitle " 3.  Case sensitivity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "3. Case sensitivity"@en .
+
+selectors:Clause-4-selector-syntax a cov:Clause ;
+    cov:clauseNumber "4-selector-syntax" ;
+    cov:clauseTitle " 4.  Selector syntax"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "4. Selector syntax"@en .
+
+selectors:Clause-5-groups-of-selectors a cov:Clause ;
+    cov:clauseNumber "5-groups-of-selectors" ;
+    cov:clauseTitle " 5.  Groups of selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "5. Groups of selectors"@en .
+
+selectors:Clause-6-simple-selectors a cov:Clause ;
+    cov:clauseNumber "6-simple-selectors" ;
+    cov:clauseTitle " 6.  Simple selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "6. Simple selectors"@en .
+
+selectors:Clause-6-1-type-selector a cov:Clause ;
+    cov:clauseNumber "6-1-type-selector" ;
+    cov:clauseTitle " 6.1.  Type selector"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-simple-selectors ;
+    rdfs:label "6.1. Type selector"@en .
+
+selectors:Clause-6-1-1-type-selectors-and-namespaces a cov:Clause ;
+    cov:clauseNumber "6-1-1-type-selectors-and-namespaces" ;
+    cov:clauseTitle " 6.1.1.  Type selectors and    namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-1-type-selector ;
+    rdfs:label "6.1.1. Type selectors and namespaces"@en .
+
+selectors:Clause-6-2-universal-selector a cov:Clause ;
+    cov:clauseNumber "6-2-universal-selector" ;
+    cov:clauseTitle " 6.2.  Universal selector"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-simple-selectors ;
+    rdfs:label "6.2. Universal selector"@en .
+
+selectors:Clause-6-2-1-universal-selector-and-namespaces a cov:Clause ;
+    cov:clauseNumber "6-2-1-universal-selector-and-namespaces" ;
+    cov:clauseTitle " 6.2.1.  Universal selector and    namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-2-universal-selector ;
+    rdfs:label "6.2.1. Universal selector and namespaces"@en .
+
+selectors:Clause-6-3-attribute-selectors a cov:Clause ;
+    cov:clauseNumber "6-3-attribute-selectors" ;
+    cov:clauseTitle " 6.3.  Attribute    selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-simple-selectors ;
+    rdfs:label "6.3. Attribute selectors"@en .
+
+selectors:Clause-6-3-1-attribute-presence-and-value-selectors a cov:Clause ;
+    cov:clauseNumber "6-3-1-attribute-presence-and-value-selectors" ;
+    cov:clauseTitle " 6.3.1.  Attribute    presence and value selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-3-attribute-selectors ;
+    rdfs:label "6.3.1. Attribute presence and value selectors"@en .
+
+selectors:Clause-6-3-2-substring-matching-attribute-selectors a cov:Clause ;
+    cov:clauseNumber "6-3-2-substring-matching-attribute-selectors" ;
+    cov:clauseTitle " 6.3.2.  Substring    matching attribute selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-3-attribute-selectors ;
+    rdfs:label "6.3.2. Substring matching attribute selectors"@en .
+
+selectors:Clause-6-3-3-attribute-selectors-and-namespaces a cov:Clause ;
+    cov:clauseNumber "6-3-3-attribute-selectors-and-namespaces" ;
+    cov:clauseTitle " 6.3.3.  Attribute selectors and    namespaces"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-3-attribute-selectors ;
+    rdfs:label "6.3.3. Attribute selectors and namespaces"@en .
+
+selectors:Clause-6-3-4-default-attribute-values-in-dtds a cov:Clause ;
+    cov:clauseNumber "6-3-4-default-attribute-values-in-dtds" ;
+    cov:clauseTitle " 6.3.4.  Default attribute values    in DTDs"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-3-attribute-selectors ;
+    rdfs:label "6.3.4. Default attribute values in DTDs"@en .
+
+selectors:Clause-6-4-class-selectors a cov:Clause ;
+    cov:clauseNumber "6-4-class-selectors" ;
+    cov:clauseTitle " 6.4.  Class selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-simple-selectors ;
+    rdfs:label "6.4. Class selectors"@en .
+
+selectors:Clause-6-5-id-selectors a cov:Clause ;
+    cov:clauseNumber "6-5-id-selectors" ;
+    cov:clauseTitle " 6.5.  ID selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-simple-selectors ;
+    rdfs:label "6.5. ID selectors"@en .
+
+selectors:Clause-6-6-pseudo-classes a cov:Clause ;
+    cov:clauseNumber "6-6-pseudo-classes" ;
+    cov:clauseTitle " 6.6.  Pseudo-classes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-simple-selectors ;
+    rdfs:label "6.6. Pseudo-classes"@en .
+
+selectors:Clause-6-6-1-dynamic-pseudo-classes a cov:Clause ;
+    cov:clauseNumber "6-6-1-dynamic-pseudo-classes" ;
+    cov:clauseTitle " 6.6.1.  Dynamic    pseudo-classes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-pseudo-classes ;
+    rdfs:label "6.6.1. Dynamic pseudo-classes"@en .
+
+selectors:Clause-6-6-1-1-the-link-pseudo-classes-link-and-visited a cov:Clause ;
+    cov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    cov:clauseTitle " 6.6.1.1.     The  link pseudo-classes: :link and :visited "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-1-dynamic-pseudo-classes ;
+    rdfs:label "6.6.1.1. The link pseudo-classes: :link and :visited"@en .
+
+selectors:Clause-6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus a cov:Clause ;
+    cov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    cov:clauseTitle " 6.6.1.2.     The  user action pseudo-classes :hover,    :active, and :focus "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-1-dynamic-pseudo-classes ;
+    rdfs:label "6.6.1.2. The user action pseudo-classes :hover, :active, and :focus"@en .
+
+selectors:Clause-6-6-2-the-target-pseudo-class-target a cov:Clause ;
+    cov:clauseNumber "6-6-2-the-target-pseudo-class-target" ;
+    cov:clauseTitle " 6.6.2.  The target    pseudo-class :target"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-pseudo-classes ;
+    rdfs:label "6.6.2. The target pseudo-class :target"@en .
+
+selectors:Clause-6-6-3-the-language-pseudo-class-lang a cov:Clause ;
+    cov:clauseNumber "6-6-3-the-language-pseudo-class-lang" ;
+    cov:clauseTitle " 6.6.3.  The language    pseudo-class :lang"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-pseudo-classes ;
+    rdfs:label "6.6.3. The language pseudo-class :lang"@en .
+
+selectors:Clause-6-6-4-the-ui-element-states-pseudo-classes a cov:Clause ;
+    cov:clauseNumber "6-6-4-the-ui-element-states-pseudo-classes" ;
+    cov:clauseTitle " 6.6.4.  The UI element states    pseudo-classes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-pseudo-classes ;
+    rdfs:label "6.6.4. The UI element states pseudo-classes"@en .
+
+selectors:Clause-6-6-4-1-the-enabled-and-disabled-pseudo-classes a cov:Clause ;
+    cov:clauseNumber "6-6-4-1-the-enabled-and-disabled-pseudo-classes" ;
+    cov:clauseTitle " 6.6.4.1.  The :enabled and    :disabled pseudo-classes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-4-the-ui-element-states-pseudo-classes ;
+    rdfs:label "6.6.4.1. The :enabled and :disabled pseudo-classes"@en .
+
+selectors:Clause-6-6-4-2-the-checked-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    cov:clauseTitle " 6.6.4.2.  The :checked pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-4-the-ui-element-states-pseudo-classes ;
+    rdfs:label "6.6.4.2. The :checked pseudo-class"@en .
+
+selectors:Clause-6-6-4-3-the-indeterminate-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-4-3-the-indeterminate-pseudo-class" ;
+    cov:clauseTitle " 6.6.4.3.  The :indeterminate    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-4-the-ui-element-states-pseudo-classes ;
+    rdfs:label "6.6.4.3. The :indeterminate pseudo-class"@en .
+
+selectors:Clause-6-6-5-structural-pseudo-classes a cov:Clause ;
+    cov:clauseNumber "6-6-5-structural-pseudo-classes" ;
+    cov:clauseTitle " 6.6.5.  Structural    pseudo-classes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-pseudo-classes ;
+    rdfs:label "6.6.5. Structural pseudo-classes"@en .
+
+selectors:Clause-6-6-5-1-root-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-1-root-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.1.  :root pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.1. :root pseudo-class"@en .
+
+selectors:Clause-6-6-5-2-nth-child-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-2-nth-child-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.2.  :nth-child()    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.2. :nth-child() pseudo-class"@en .
+
+selectors:Clause-6-6-5-3-nth-last-child-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-3-nth-last-child-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.3.     :nth-last-child() pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.3. :nth-last-child() pseudo-class"@en .
+
+selectors:Clause-6-6-5-4-nth-of-type-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-4-nth-of-type-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.4.  :nth-of-type()    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.4. :nth-of-type() pseudo-class"@en .
+
+selectors:Clause-6-6-5-5-nth-last-of-type-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-5-nth-last-of-type-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.5.     :nth-last-of-type() pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.5. :nth-last-of-type() pseudo-class"@en .
+
+selectors:Clause-6-6-5-6-first-child-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-6-first-child-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.6.  :first-child    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.6. :first-child pseudo-class"@en .
+
+selectors:Clause-6-6-5-7-last-child-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-7-last-child-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.7.  :last-child    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.7. :last-child pseudo-class"@en .
+
+selectors:Clause-6-6-5-8-first-of-type-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-8-first-of-type-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.8.     :first-of-type pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.8. :first-of-type pseudo-class"@en .
+
+selectors:Clause-6-6-5-9-last-of-type-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-9-last-of-type-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.9.  :last-of-type    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.9. :last-of-type pseudo-class"@en .
+
+selectors:Clause-6-6-5-10-only-child-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-10-only-child-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.10.  :only-child    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.10. :only-child pseudo-class"@en .
+
+selectors:Clause-6-6-5-11-only-of-type-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-11-only-of-type-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.11.  :only-of-type    pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.11. :only-of-type pseudo-class"@en .
+
+selectors:Clause-6-6-5-12-empty-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-5-12-empty-pseudo-class" ;
+    cov:clauseTitle " 6.6.5.12.  :empty pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-5-structural-pseudo-classes ;
+    rdfs:label "6.6.5.12. :empty pseudo-class"@en .
+
+selectors:Clause-6-6-6-blank a cov:Clause ;
+    cov:clauseNumber "6-6-6-blank" ;
+    cov:clauseTitle " 6.6.6.  Blank"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-pseudo-classes ;
+    rdfs:label "6.6.6. Blank"@en .
+
+selectors:Clause-6-6-7-the-negation-pseudo-class a cov:Clause ;
+    cov:clauseNumber "6-6-7-the-negation-pseudo-class" ;
+    cov:clauseTitle " 6.6.7.  The negation pseudo-class"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-6-6-pseudo-classes ;
+    rdfs:label "6.6.7. The negation pseudo-class"@en .
+
+selectors:Clause-7-pseudo-elements a cov:Clause ;
+    cov:clauseNumber "7-pseudo-elements" ;
+    cov:clauseTitle " 7.  Pseudo-elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "7. Pseudo-elements"@en .
+
+selectors:Clause-7-1-the-first-line-pseudo-element a cov:Clause ;
+    cov:clauseNumber "7-1-the-first-line-pseudo-element" ;
+    cov:clauseTitle " 7.1.  The ::first-line    pseudo-element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-7-pseudo-elements ;
+    rdfs:label "7.1. The ::first-line pseudo-element"@en .
+
+selectors:Clause-7-1-1-first-formatted-line-definition-in-css a cov:Clause ;
+    cov:clauseNumber "7-1-1-first-formatted-line-definition-in-css" ;
+    cov:clauseTitle " 7.1.1.  First formatted    line definition in CSS"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-7-1-the-first-line-pseudo-element ;
+    rdfs:label "7.1.1. First formatted line definition in CSS"@en .
+
+selectors:Clause-7-2-the-first-letter-pseudo-element a cov:Clause ;
+    cov:clauseNumber "7-2-the-first-letter-pseudo-element" ;
+    cov:clauseTitle " 7.2.  The ::first-letter    pseudo-element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-7-pseudo-elements ;
+    rdfs:label "7.2. The ::first-letter pseudo-element"@en .
+
+selectors:Clause-7-2-1-application-in-css a cov:Clause ;
+    cov:clauseNumber "7-2-1-application-in-css" ;
+    cov:clauseTitle " 7.2.1.  Application in    CSS"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-7-2-the-first-letter-pseudo-element ;
+    rdfs:label "7.2.1. Application in CSS"@en .
+
+selectors:Clause-7-3-blank a cov:Clause ;
+    cov:clauseNumber "7-3-blank" ;
+    cov:clauseTitle " 7.3.  Blank"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-7-pseudo-elements ;
+    rdfs:label "7.3. Blank"@en .
+
+selectors:Clause-7-4-the-before-and-after-pseudo-elements a cov:Clause ;
+    cov:clauseNumber "7-4-the-before-and-after-pseudo-elements" ;
+    cov:clauseTitle " 7.4.  The ::before and ::after    pseudo-elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-7-pseudo-elements ;
+    rdfs:label "7.4. The ::before and ::after pseudo-elements"@en .
+
+selectors:Clause-8-combinators a cov:Clause ;
+    cov:clauseNumber "8-combinators" ;
+    cov:clauseTitle " 8.  Combinators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "8. Combinators"@en .
+
+selectors:Clause-8-1-descendant-combinator a cov:Clause ;
+    cov:clauseNumber "8-1-descendant-combinator" ;
+    cov:clauseTitle " 8.1.  Descendant    combinator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-8-combinators ;
+    rdfs:label "8.1. Descendant combinator"@en .
+
+selectors:Clause-8-2-child-combinators a cov:Clause ;
+    cov:clauseNumber "8-2-child-combinators" ;
+    cov:clauseTitle " 8.2.  Child combinators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-8-combinators ;
+    rdfs:label "8.2. Child combinators"@en .
+
+selectors:Clause-8-3-sibling-combinators a cov:Clause ;
+    cov:clauseNumber "8-3-sibling-combinators" ;
+    cov:clauseTitle " 8.3.  Sibling    combinators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-8-combinators ;
+    rdfs:label "8.3. Sibling combinators"@en .
+
+selectors:Clause-8-3-1-next-sibling-combinator a cov:Clause ;
+    cov:clauseNumber "8-3-1-next-sibling-combinator" ;
+    cov:clauseTitle " 8.3.1.     Next-sibling combinator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-8-3-sibling-combinators ;
+    rdfs:label "8.3.1. Next-sibling combinator"@en .
+
+selectors:Clause-8-3-2-subsequent-sibling-combinator a cov:Clause ;
+    cov:clauseNumber "8-3-2-subsequent-sibling-combinator" ;
+    cov:clauseTitle " 8.3.2.     Subsequent-sibling combinator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-8-3-sibling-combinators ;
+    rdfs:label "8.3.2. Subsequent-sibling combinator"@en .
+
+selectors:Clause-9-calculating-a-selector-s-specificity a cov:Clause ;
+    cov:clauseNumber "9-calculating-a-selector-s-specificity" ;
+    cov:clauseTitle " 9.  Calculating a selector's    specificity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "9. Calculating a selector's specificity"@en .
+
+selectors:Clause-10-the-grammar-of-selectors a cov:Clause ;
+    cov:clauseNumber "10-the-grammar-of-selectors" ;
+    cov:clauseTitle " 10.  The grammar of Selectors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "10. The grammar of Selectors"@en .
+
+selectors:Clause-10-1-grammar a cov:Clause ;
+    cov:clauseNumber "10-1-grammar" ;
+    cov:clauseTitle " 10.1.  Grammar"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-10-the-grammar-of-selectors ;
+    rdfs:label "10.1. Grammar"@en .
+
+selectors:Clause-10-2-lexical-scanner a cov:Clause ;
+    cov:clauseNumber "10-2-lexical-scanner" ;
+    cov:clauseTitle " 10.2.  Lexical scanner"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-10-the-grammar-of-selectors ;
+    rdfs:label "10.2. Lexical scanner"@en .
+
+selectors:Clause-11-profiles a cov:Clause ;
+    cov:clauseNumber "11-profiles" ;
+    cov:clauseTitle " 11.  Profiles"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "11. Profiles"@en .
+
+selectors:Clause-12-conformance-and-requirements a cov:Clause ;
+    cov:clauseNumber "12-conformance-and-requirements" ;
+    cov:clauseTitle " 12.  Conformance and    requirements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "12. Conformance and requirements"@en .
+
+selectors:Clause-13-tests a cov:Clause ;
+    cov:clauseNumber "13-tests" ;
+    cov:clauseTitle " 13.  Tests"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "13. Tests"@en .
+
+selectors:Clause-14-acknowledgements a cov:Clause ;
+    cov:clauseNumber "14-acknowledgements" ;
+    cov:clauseTitle " 14.  Acknowledgements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "14. Acknowledgements"@en .
+
+selectors:Clause-15-references a cov:Clause ;
+    cov:clauseNumber "15-references" ;
+    cov:clauseTitle " 15.  References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-selectors-level-3 ;
+    rdfs:label "15. References"@en .
+
+selectors:Clause-15-1-normative-references a cov:Clause ;
+    cov:clauseNumber "15-1-normative-references" ;
+    cov:clauseTitle " 15.1.  Normative    References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-15-references ;
+    rdfs:label "15.1. Normative References"@en .
+
+selectors:Clause-15-2-informative-references a cov:Clause ;
+    cov:clauseNumber "15-2-informative-references" ;
+    cov:clauseTitle " 15.2.  Informative    References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-15-references ;
+    rdfs:label "15.2. Informative References"@en .
+
+selectors:Clause-15-3-changes a cov:Clause ;
+    cov:clauseNumber "15-3-changes" ;
+    cov:clauseTitle " 15.3.  Changes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-15-references ;
+    rdfs:label "15.3. Changes"@en .
+
+selectors:Clause-title a cov:Clause ;
+    cov:clauseNumber "title" ;
+    cov:clauseTitle "Selectors Level 4"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    rdfs:label "Selectors Level 4"@en .
+
+selectors:Clause-l4-abstract a cov:Clause ;
+    cov:clauseNumber "l4-abstract" ;
+    cov:clauseTitle " Abstract "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Abstract"@en .
+
+selectors:Clause-sotd a cov:Clause ;
+    cov:clauseNumber "sotd" ;
+    cov:clauseTitle " Status of this document "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Status of this document"@en .
+
+selectors:Clause-contents a cov:Clause ;
+    cov:clauseNumber "contents" ;
+    cov:clauseTitle "Table of Contents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Table of Contents"@en .
+
+selectors:Clause-context a cov:Clause ;
+    cov:clauseNumber "context" ;
+    cov:clauseTitle " 1.    Introduction   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "1. Introduction"@en .
+
+selectors:Clause-placement a cov:Clause ;
+    cov:clauseNumber "placement" ;
+    cov:clauseTitle " 1.1.   Module Interactions   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-context ;
+    rdfs:label "1.1. Module Interactions"@en .
+
+selectors:Clause-overview a cov:Clause ;
+    cov:clauseNumber "overview" ;
+    cov:clauseTitle " 2.    Selectors Overview   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "2. Selectors Overview"@en .
+
+selectors:Clause-syntax a cov:Clause ;
+    cov:clauseNumber "syntax" ;
+    cov:clauseTitle " 3.    Selector Syntax and Structure   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "3. Selector Syntax and Structure"@en .
+
+selectors:Clause-structure a cov:Clause ;
+    cov:clauseNumber "structure" ;
+    cov:clauseTitle " 3.1.    Structure and Terminology   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.1. Structure and Terminology"@en .
+
+selectors:Clause-data-model a cov:Clause ;
+    cov:clauseNumber "data-model" ;
+    cov:clauseTitle " 3.2.    Data Model   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.2. Data Model"@en .
+
+selectors:Clause-featureless-elements a cov:Clause ;
+    cov:clauseNumber "featureless-elements" ;
+    cov:clauseTitle " 3.2.1.    Featureless Elements   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-data-model ;
+    rdfs:label "3.2.1. Featureless Elements"@en .
+
+selectors:Clause-scoping a cov:Clause ;
+    cov:clauseNumber "scoping" ;
+    cov:clauseTitle " 3.3.    Scoped Selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.3. Scoped Selectors"@en .
+
+selectors:Clause-relative a cov:Clause ;
+    cov:clauseNumber "relative" ;
+    cov:clauseTitle " 3.4.    Relative Selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.4. Relative Selectors"@en .
+
+selectors:Clause-pseudo-classes a cov:Clause ;
+    cov:clauseNumber "pseudo-classes" ;
+    cov:clauseTitle " 3.5.    Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.5. Pseudo-classes"@en .
+
+selectors:Clause-pseudo-elements a cov:Clause ;
+    cov:clauseNumber "pseudo-elements" ;
+    cov:clauseTitle " 3.6.   Pseudo-elements   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.6. Pseudo-elements"@en .
+
+selectors:Clause-pseudo-element-syntax a cov:Clause ;
+    cov:clauseNumber "pseudo-element-syntax" ;
+    cov:clauseTitle " 3.6.1.    Syntax   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-pseudo-elements ;
+    rdfs:label "3.6.1. Syntax"@en .
+
+selectors:Clause-pseudo-element-attachment a cov:Clause ;
+    cov:clauseNumber "pseudo-element-attachment" ;
+    cov:clauseTitle " 3.6.2.    Binding to the Document Tree   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-pseudo-elements ;
+    rdfs:label "3.6.2. Binding to the Document Tree"@en .
+
+selectors:Clause-pseudo-element-states a cov:Clause ;
+    cov:clauseNumber "pseudo-element-states" ;
+    cov:clauseTitle " 3.6.3.    Pseudo-classing Pseudo-elements   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-pseudo-elements ;
+    rdfs:label "3.6.3. Pseudo-classing Pseudo-elements"@en .
+
+selectors:Clause-sub-pseudo-elements a cov:Clause ;
+    cov:clauseNumber "sub-pseudo-elements" ;
+    cov:clauseTitle " 3.6.4.    Sub-pseudo-elements   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-pseudo-elements ;
+    rdfs:label "3.6.4. Sub-pseudo-elements"@en .
+
+selectors:Clause-pseudo-element-structure a cov:Clause ;
+    cov:clauseNumber "pseudo-element-structure" ;
+    cov:clauseTitle " 3.6.5.    Internal Structure   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-pseudo-elements ;
+    rdfs:label "3.6.5. Internal Structure"@en .
+
+selectors:Clause-case-sensitive a cov:Clause ;
+    cov:clauseNumber "case-sensitive" ;
+    cov:clauseTitle " 3.7.    Characters and case sensitivity   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.7. Characters and case sensitivity"@en .
+
+selectors:Clause-namespaces a cov:Clause ;
+    cov:clauseNumber "namespaces" ;
+    cov:clauseTitle " 3.8.    Declaring Namespace Prefixes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.8. Declaring Namespace Prefixes"@en .
+
+selectors:Clause-invalid a cov:Clause ;
+    cov:clauseNumber "invalid" ;
+    cov:clauseTitle " 3.9.    Invalid Selectors and Error Handling   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.9. Invalid Selectors and Error Handling"@en .
+
+selectors:Clause-legacy-aliasing a cov:Clause ;
+    cov:clauseNumber "legacy-aliasing" ;
+    cov:clauseTitle " 3.10.    Legacy Aliases   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-syntax ;
+    rdfs:label "3.10. Legacy Aliases"@en .
+
+selectors:Clause-logical-combination a cov:Clause ;
+    cov:clauseNumber "logical-combination" ;
+    cov:clauseTitle " 4.    Logical Combinations   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "4. Logical Combinations"@en .
+
+selectors:Clause-grouping a cov:Clause ;
+    cov:clauseNumber "grouping" ;
+    cov:clauseTitle " 4.1.    Selector Lists   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-logical-combination ;
+    rdfs:label "4.1. Selector Lists"@en .
+
+selectors:Clause-matches a cov:Clause ;
+    cov:clauseNumber "matches" ;
+    cov:clauseTitle " 4.2.    The Matches-Any Pseudo-class:  :is()    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-logical-combination ;
+    rdfs:label "4.2. The Matches-Any Pseudo-class: :is()"@en .
+
+selectors:Clause-negation a cov:Clause ;
+    cov:clauseNumber "negation" ;
+    cov:clauseTitle " 4.3.    The Negation (Matches-None) Pseudo-class:  :not()    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-logical-combination ;
+    rdfs:label "4.3. The Negation (Matches-None) Pseudo-class: :not()"@en .
+
+selectors:Clause-zero-matches a cov:Clause ;
+    cov:clauseNumber "zero-matches" ;
+    cov:clauseTitle " 4.4.    The Specificity-adjustment Pseudo-class:  :where()    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-logical-combination ;
+    rdfs:label "4.4. The Specificity-adjustment Pseudo-class: :where()"@en .
+
+selectors:Clause-relational a cov:Clause ;
+    cov:clauseNumber "relational" ;
+    cov:clauseTitle " 4.5.    The Relational Pseudo-class:  :has()    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-logical-combination ;
+    rdfs:label "4.5. The Relational Pseudo-class: :has()"@en .
+
+selectors:Clause-elemental-selectors a cov:Clause ;
+    cov:clauseNumber "elemental-selectors" ;
+    cov:clauseTitle " 5.    Elemental selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "5. Elemental selectors"@en .
+
+selectors:Clause-type-selectors a cov:Clause ;
+    cov:clauseNumber "type-selectors" ;
+    cov:clauseTitle " 5.1.    Type (tag name) selector   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-elemental-selectors ;
+    rdfs:label "5.1. Type (tag name) selector"@en .
+
+selectors:Clause-the-universal-selector a cov:Clause ;
+    cov:clauseNumber "the-universal-selector" ;
+    cov:clauseTitle " 5.2.    Universal selector    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-elemental-selectors ;
+    rdfs:label "5.2. Universal selector"@en .
+
+selectors:Clause-type-nmsp a cov:Clause ;
+    cov:clauseNumber "type-nmsp" ;
+    cov:clauseTitle " 5.3.    Namespaces in Elemental Selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-elemental-selectors ;
+    rdfs:label "5.3. Namespaces in Elemental Selectors"@en .
+
+selectors:Clause-the-defined-pseudo a cov:Clause ;
+    cov:clauseNumber "the-defined-pseudo" ;
+    cov:clauseTitle " 5.4.    The Defined Pseudo-class:  :defined    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-elemental-selectors ;
+    rdfs:label "5.4. The Defined Pseudo-class: :defined"@en .
+
+selectors:Clause-attribute-selectors a cov:Clause ;
+    cov:clauseNumber "attribute-selectors" ;
+    cov:clauseTitle " 6.    Attribute selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "6. Attribute selectors"@en .
+
+selectors:Clause-attribute-representation a cov:Clause ;
+    cov:clauseNumber "attribute-representation" ;
+    cov:clauseTitle " 6.1.    Attribute presence and value selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-attribute-selectors ;
+    rdfs:label "6.1. Attribute presence and value selectors"@en .
+
+selectors:Clause-attribute-substrings a cov:Clause ;
+    cov:clauseNumber "attribute-substrings" ;
+    cov:clauseTitle " 6.2.    Substring matching attribute selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-attribute-selectors ;
+    rdfs:label "6.2. Substring matching attribute selectors"@en .
+
+selectors:Clause-attribute-case a cov:Clause ;
+    cov:clauseNumber "attribute-case" ;
+    cov:clauseTitle " 6.3.    Case-sensitivity   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-attribute-selectors ;
+    rdfs:label "6.3. Case-sensitivity"@en .
+
+selectors:Clause-attrnmsp a cov:Clause ;
+    cov:clauseNumber "attrnmsp" ;
+    cov:clauseTitle " 6.4.    Attribute selectors and namespaces   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-attribute-selectors ;
+    rdfs:label "6.4. Attribute selectors and namespaces"@en .
+
+selectors:Clause-def-values a cov:Clause ;
+    cov:clauseNumber "def-values" ;
+    cov:clauseTitle " 6.5.    Default attribute values in DTDs   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-attribute-selectors ;
+    rdfs:label "6.5. Default attribute values in DTDs"@en .
+
+selectors:Clause-class-html a cov:Clause ;
+    cov:clauseNumber "class-html" ;
+    cov:clauseTitle " 6.6.    Class selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-attribute-selectors ;
+    rdfs:label "6.6. Class selectors"@en .
+
+selectors:Clause-id-selectors a cov:Clause ;
+    cov:clauseNumber "id-selectors" ;
+    cov:clauseTitle " 6.7.    ID selectors   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-attribute-selectors ;
+    rdfs:label "6.7. ID selectors"@en .
+
+selectors:Clause-linguistic-pseudos a cov:Clause ;
+    cov:clauseNumber "linguistic-pseudos" ;
+    cov:clauseTitle " 7.    Linguistic Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "7. Linguistic Pseudo-classes"@en .
+
+selectors:Clause-the-dir-pseudo a cov:Clause ;
+    cov:clauseNumber "the-dir-pseudo" ;
+    cov:clauseTitle " 7.1.    The Directionality Pseudo-class:  :dir()    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-linguistic-pseudos ;
+    rdfs:label "7.1. The Directionality Pseudo-class: :dir()"@en .
+
+selectors:Clause-the-lang-pseudo a cov:Clause ;
+    cov:clauseNumber "the-lang-pseudo" ;
+    cov:clauseTitle " 7.2.    The Language Pseudo-class:  :lang()    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-linguistic-pseudos ;
+    rdfs:label "7.2. The Language Pseudo-class: :lang()"@en .
+
+selectors:Clause-location a cov:Clause ;
+    cov:clauseNumber "location" ;
+    cov:clauseTitle " 8.    Location Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "8. Location Pseudo-classes"@en .
+
+selectors:Clause-the-any-link-pseudo a cov:Clause ;
+    cov:clauseNumber "the-any-link-pseudo" ;
+    cov:clauseTitle " 8.1.    The Hyperlink Pseudo-class:  :any-link    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-location ;
+    rdfs:label "8.1. The Hyperlink Pseudo-class: :any-link"@en .
+
+selectors:Clause-link a cov:Clause ;
+    cov:clauseNumber "link" ;
+    cov:clauseTitle " 8.2.    The Link History Pseudo-classes:  :link  and  :visited    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-location ;
+    rdfs:label "8.2. The Link History Pseudo-classes: :link and :visited"@en .
+
+selectors:Clause-the-target-pseudo a cov:Clause ;
+    cov:clauseNumber "the-target-pseudo" ;
+    cov:clauseTitle " 8.3.    The Target Pseudo-class:  :target    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-location ;
+    rdfs:label "8.3. The Target Pseudo-class: :target"@en .
+
+selectors:Clause-the-scope-pseudo a cov:Clause ;
+    cov:clauseNumber "the-scope-pseudo" ;
+    cov:clauseTitle " 8.4.    The Reference Element Pseudo-class:  :scope    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-location ;
+    rdfs:label "8.4. The Reference Element Pseudo-class: :scope"@en .
+
+selectors:Clause-useraction-pseudos a cov:Clause ;
+    cov:clauseNumber "useraction-pseudos" ;
+    cov:clauseTitle " 9.    User Action Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "9. User Action Pseudo-classes"@en .
+
+selectors:Clause-the-hover-pseudo a cov:Clause ;
+    cov:clauseNumber "the-hover-pseudo" ;
+    cov:clauseTitle " 9.1.    The Pointer Hover Pseudo-class:  :hover    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-useraction-pseudos ;
+    rdfs:label "9.1. The Pointer Hover Pseudo-class: :hover"@en .
+
+selectors:Clause-the-active-pseudo a cov:Clause ;
+    cov:clauseNumber "the-active-pseudo" ;
+    cov:clauseTitle " 9.2.    The Activation Pseudo-class:  :active    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-useraction-pseudos ;
+    rdfs:label "9.2. The Activation Pseudo-class: :active"@en .
+
+selectors:Clause-the-focus-pseudo a cov:Clause ;
+    cov:clauseNumber "the-focus-pseudo" ;
+    cov:clauseTitle " 9.3.    The Input Focus Pseudo-class:  :focus    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-useraction-pseudos ;
+    rdfs:label "9.3. The Input Focus Pseudo-class: :focus"@en .
+
+selectors:Clause-the-focus-visible-pseudo a cov:Clause ;
+    cov:clauseNumber "the-focus-visible-pseudo" ;
+    cov:clauseTitle " 9.4.        The Focus-Indicated Pseudo-class:  :focus-visible    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-useraction-pseudos ;
+    rdfs:label "9.4. The Focus-Indicated Pseudo-class: :focus-visible"@en .
+
+selectors:Clause-the-focus-within-pseudo a cov:Clause ;
+    cov:clauseNumber "the-focus-within-pseudo" ;
+    cov:clauseTitle " 9.5.    The Focus Container Pseudo-class:  :focus-within    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-useraction-pseudos ;
+    rdfs:label "9.5. The Focus Container Pseudo-class: :focus-within"@en .
+
+selectors:Clause-resource-pseudos a cov:Clause ;
+    cov:clauseNumber "resource-pseudos" ;
+    cov:clauseTitle " 10.    Resource State Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "10. Resource State Pseudo-classes"@en .
+
+selectors:Clause-video-state a cov:Clause ;
+    cov:clauseNumber "video-state" ;
+    cov:clauseTitle " 10.1.    Media Playback State: the  :playing ,  :paused , and  :seeking  pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-resource-pseudos ;
+    rdfs:label "10.1. Media Playback State: the :playing , :paused , and :seeking pseudo-classes"@en .
+
+selectors:Clause-media-loading-state a cov:Clause ;
+    cov:clauseNumber "media-loading-state" ;
+    cov:clauseTitle " 10.2.    Media Loading State: the  :buffering  and  :stalled  pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-resource-pseudos ;
+    rdfs:label "10.2. Media Loading State: the :buffering and :stalled pseudo-classes"@en .
+
+selectors:Clause-sound-state a cov:Clause ;
+    cov:clauseNumber "sound-state" ;
+    cov:clauseTitle " 10.3.    Sound State: the  :muted  and  :volume-locked  pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-resource-pseudos ;
+    rdfs:label "10.3. Sound State: the :muted and :volume-locked pseudo-classes"@en .
+
+selectors:Clause-display-state-pseudos a cov:Clause ;
+    cov:clauseNumber "display-state-pseudos" ;
+    cov:clauseTitle " 11.    Element Display State Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "11. Element Display State Pseudo-classes"@en .
+
+selectors:Clause-open-state a cov:Clause ;
+    cov:clauseNumber "open-state" ;
+    cov:clauseTitle " 11.1.    Collapse State: the  :open  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-display-state-pseudos ;
+    rdfs:label "11.1. Collapse State: the :open pseudo-class"@en .
+
+selectors:Clause-popover-open-state a cov:Clause ;
+    cov:clauseNumber "popover-open-state" ;
+    cov:clauseTitle " 11.2.    Popover State: the  :popover-open  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-display-state-pseudos ;
+    rdfs:label "11.2. Popover State: the :popover-open pseudo-class"@en .
+
+selectors:Clause-modal-state a cov:Clause ;
+    cov:clauseNumber "modal-state" ;
+    cov:clauseTitle " 11.3.    Modal (Exclusive Interaction) State: the  :modal  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-display-state-pseudos ;
+    rdfs:label "11.3. Modal (Exclusive Interaction) State: the :modal pseudo-class"@en .
+
+selectors:Clause-fullscreen-state a cov:Clause ;
+    cov:clauseNumber "fullscreen-state" ;
+    cov:clauseTitle " 11.4.    Fullscreen Presentation State: the  :fullscreen  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-display-state-pseudos ;
+    rdfs:label "11.4. Fullscreen Presentation State: the :fullscreen pseudo-class"@en .
+
+selectors:Clause-pip-state a cov:Clause ;
+    cov:clauseNumber "pip-state" ;
+    cov:clauseTitle " 11.5.    Picture-in-Picture Presentation State: the  :picture-in-picture  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-display-state-pseudos ;
+    rdfs:label "11.5. Picture-in-Picture Presentation State: the :picture-in-picture pseudo-class"@en .
+
+selectors:Clause-input-pseudos a cov:Clause ;
+    cov:clauseNumber "input-pseudos" ;
+    cov:clauseTitle " 12.    The Input Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "12. The Input Pseudo-classes"@en .
+
+selectors:Clause-input-states a cov:Clause ;
+    cov:clauseNumber "input-states" ;
+    cov:clauseTitle " 12.1.    Input Control States   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-input-pseudos ;
+    rdfs:label "12.1. Input Control States"@en .
+
+selectors:Clause-enableddisabled a cov:Clause ;
+    cov:clauseNumber "enableddisabled" ;
+    cov:clauseTitle " 12.1.1.    The  :enabled  and  :disabled  Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-input-states ;
+    rdfs:label "12.1.1. The :enabled and :disabled Pseudo-classes"@en .
+
+selectors:Clause-rw-pseudos a cov:Clause ;
+    cov:clauseNumber "rw-pseudos" ;
+    cov:clauseTitle " 12.1.2.    The Mutability Pseudo-classes:  :read-only  and  :read-write    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-input-states ;
+    rdfs:label "12.1.2. The Mutability Pseudo-classes: :read-only and :read-write"@en .
+
+selectors:Clause-placeholder a cov:Clause ;
+    cov:clauseNumber "placeholder" ;
+    cov:clauseTitle " 12.1.3.    The Placeholder-shown Pseudo-class:  :placeholder-shown    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-input-states ;
+    rdfs:label "12.1.3. The Placeholder-shown Pseudo-class: :placeholder-shown"@en .
+
+selectors:Clause-autofill a cov:Clause ;
+    cov:clauseNumber "autofill" ;
+    cov:clauseTitle " 12.1.4.    The Automatic Input Pseudo-class:  :autofill    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-input-states ;
+    rdfs:label "12.1.4. The Automatic Input Pseudo-class: :autofill"@en .
+
+selectors:Clause-the-default-pseudo a cov:Clause ;
+    cov:clauseNumber "the-default-pseudo" ;
+    cov:clauseTitle " 12.1.5.    The Default-option Pseudo-class:  :default    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-input-states ;
+    rdfs:label "12.1.5. The Default-option Pseudo-class: :default"@en .
+
+selectors:Clause-input-value-states a cov:Clause ;
+    cov:clauseNumber "input-value-states" ;
+    cov:clauseTitle " 12.2.    Input Value States   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-input-pseudos ;
+    rdfs:label "12.2. Input Value States"@en .
+
+selectors:Clause-checked a cov:Clause ;
+    cov:clauseNumber "checked" ;
+    cov:clauseTitle " 12.2.1.      The Selected-option Pseudo-classes:  :checked ,  :unchecked , and  :indeterminate    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-input-value-states ;
+    rdfs:label "12.2.1. The Selected-option Pseudo-classes: :checked , :unchecked , and :indeterminate"@en .
+
+selectors:Clause-ui-validity a cov:Clause ;
+    cov:clauseNumber "ui-validity" ;
+    cov:clauseTitle " 12.3.    Input Value-checking   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-input-pseudos ;
+    rdfs:label "12.3. Input Value-checking"@en .
+
+selectors:Clause-validity-pseudos a cov:Clause ;
+    cov:clauseNumber "validity-pseudos" ;
+    cov:clauseTitle " 12.3.1.    The Validity Pseudo-classes:  :valid  and  :invalid    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-ui-validity ;
+    rdfs:label "12.3.1. The Validity Pseudo-classes: :valid and :invalid"@en .
+
+selectors:Clause-range-pseudos a cov:Clause ;
+    cov:clauseNumber "range-pseudos" ;
+    cov:clauseTitle " 12.3.2.    The Range Pseudo-classes:  :in-range  and  :out-of-range    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-ui-validity ;
+    rdfs:label "12.3.2. The Range Pseudo-classes: :in-range and :out-of-range"@en .
+
+selectors:Clause-opt-pseudos a cov:Clause ;
+    cov:clauseNumber "opt-pseudos" ;
+    cov:clauseTitle " 12.3.3.    The Optionality Pseudo-classes:  :required  and  :optional    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-ui-validity ;
+    rdfs:label "12.3.3. The Optionality Pseudo-classes: :required and :optional"@en .
+
+selectors:Clause-user-pseudos a cov:Clause ;
+    cov:clauseNumber "user-pseudos" ;
+    cov:clauseTitle " 12.3.4.    The User-interaction Pseudo-classes:  :user-valid  and  :user-invalid    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-ui-validity ;
+    rdfs:label "12.3.4. The User-interaction Pseudo-classes: :user-valid and :user-invalid"@en .
+
+selectors:Clause-structural-pseudos a cov:Clause ;
+    cov:clauseNumber "structural-pseudos" ;
+    cov:clauseTitle " 13.    Tree-Structural pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "13. Tree-Structural pseudo-classes"@en .
+
+selectors:Clause-the-root-pseudo a cov:Clause ;
+    cov:clauseNumber "the-root-pseudo" ;
+    cov:clauseTitle " 13.1.     :root  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-structural-pseudos ;
+    rdfs:label "13.1. :root pseudo-class"@en .
+
+selectors:Clause-the-empty-pseudo a cov:Clause ;
+    cov:clauseNumber "the-empty-pseudo" ;
+    cov:clauseTitle " 13.2.     :empty  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-structural-pseudos ;
+    rdfs:label "13.2. :empty pseudo-class"@en .
+
+selectors:Clause-child-index a cov:Clause ;
+    cov:clauseNumber "child-index" ;
+    cov:clauseTitle " 13.3.    Child-indexed Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-structural-pseudos ;
+    rdfs:label "13.3. Child-indexed Pseudo-classes"@en .
+
+selectors:Clause-the-nth-child-pseudo a cov:Clause ;
+    cov:clauseNumber "the-nth-child-pseudo" ;
+    cov:clauseTitle " 13.3.1.     :nth-child()  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-child-index ;
+    rdfs:label "13.3.1. :nth-child() pseudo-class"@en .
+
+selectors:Clause-the-nth-last-child-pseudo a cov:Clause ;
+    cov:clauseNumber "the-nth-last-child-pseudo" ;
+    cov:clauseTitle " 13.3.2.     :nth-last-child()  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-child-index ;
+    rdfs:label "13.3.2. :nth-last-child() pseudo-class"@en .
+
+selectors:Clause-the-first-child-pseudo a cov:Clause ;
+    cov:clauseNumber "the-first-child-pseudo" ;
+    cov:clauseTitle " 13.3.3.     :first-child  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-child-index ;
+    rdfs:label "13.3.3. :first-child pseudo-class"@en .
+
+selectors:Clause-the-last-child-pseudo a cov:Clause ;
+    cov:clauseNumber "the-last-child-pseudo" ;
+    cov:clauseTitle " 13.3.4.     :last-child  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-child-index ;
+    rdfs:label "13.3.4. :last-child pseudo-class"@en .
+
+selectors:Clause-the-only-child-pseudo a cov:Clause ;
+    cov:clauseNumber "the-only-child-pseudo" ;
+    cov:clauseTitle " 13.3.5.     :only-child  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-child-index ;
+    rdfs:label "13.3.5. :only-child pseudo-class"@en .
+
+selectors:Clause-typed-child-index a cov:Clause ;
+    cov:clauseNumber "typed-child-index" ;
+    cov:clauseTitle " 13.4.    Typed Child-indexed Pseudo-classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-structural-pseudos ;
+    rdfs:label "13.4. Typed Child-indexed Pseudo-classes"@en .
+
+selectors:Clause-the-nth-of-type-pseudo a cov:Clause ;
+    cov:clauseNumber "the-nth-of-type-pseudo" ;
+    cov:clauseTitle " 13.4.1.     :nth-of-type()  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-typed-child-index ;
+    rdfs:label "13.4.1. :nth-of-type() pseudo-class"@en .
+
+selectors:Clause-the-nth-last-of-type-pseudo a cov:Clause ;
+    cov:clauseNumber "the-nth-last-of-type-pseudo" ;
+    cov:clauseTitle " 13.4.2.     :nth-last-of-type()  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-typed-child-index ;
+    rdfs:label "13.4.2. :nth-last-of-type() pseudo-class"@en .
+
+selectors:Clause-the-first-of-type-pseudo a cov:Clause ;
+    cov:clauseNumber "the-first-of-type-pseudo" ;
+    cov:clauseTitle " 13.4.3.     :first-of-type  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-typed-child-index ;
+    rdfs:label "13.4.3. :first-of-type pseudo-class"@en .
+
+selectors:Clause-the-last-of-type-pseudo a cov:Clause ;
+    cov:clauseNumber "the-last-of-type-pseudo" ;
+    cov:clauseTitle " 13.4.4.     :last-of-type  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-typed-child-index ;
+    rdfs:label "13.4.4. :last-of-type pseudo-class"@en .
+
+selectors:Clause-the-only-of-type-pseudo a cov:Clause ;
+    cov:clauseNumber "the-only-of-type-pseudo" ;
+    cov:clauseTitle " 13.4.5.     :only-of-type  pseudo-class   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-typed-child-index ;
+    rdfs:label "13.4.5. :only-of-type pseudo-class"@en .
+
+selectors:Clause-combinators a cov:Clause ;
+    cov:clauseNumber "combinators" ;
+    cov:clauseTitle " 14.    Combinators   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "14. Combinators"@en .
+
+selectors:Clause-descendant-combinators a cov:Clause ;
+    cov:clauseNumber "descendant-combinators" ;
+    cov:clauseTitle " 14.1.    Descendant combinator (   )   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-combinators ;
+    rdfs:label "14.1. Descendant combinator ( )"@en .
+
+selectors:Clause-child-combinators a cov:Clause ;
+    cov:clauseNumber "child-combinators" ;
+    cov:clauseTitle " 14.2.    Child combinator ( > )   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-combinators ;
+    rdfs:label "14.2. Child combinator ( > )"@en .
+
+selectors:Clause-adjacent-sibling-combinators a cov:Clause ;
+    cov:clauseNumber "adjacent-sibling-combinators" ;
+    cov:clauseTitle " 14.3.    Next-sibling combinator ( + )   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-combinators ;
+    rdfs:label "14.3. Next-sibling combinator ( + )"@en .
+
+selectors:Clause-general-sibling-combinators a cov:Clause ;
+    cov:clauseNumber "general-sibling-combinators" ;
+    cov:clauseTitle " 14.4.    Subsequent-sibling combinator ( ~ )   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-combinators ;
+    rdfs:label "14.4. Subsequent-sibling combinator ( ~ )"@en .
+
+selectors:Clause-specificity-rules a cov:Clause ;
+    cov:clauseNumber "specificity-rules" ;
+    cov:clauseTitle " 15.    Calculating a selector’s specificity   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "15. Calculating a selector’s specificity"@en .
+
+selectors:Clause-grammar a cov:Clause ;
+    cov:clauseNumber "grammar" ;
+    cov:clauseTitle " 16.      Grammar   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "16. Grammar"@en .
+
+selectors:Clause-forgiving-selector a cov:Clause ;
+    cov:clauseNumber "forgiving-selector" ;
+    cov:clauseTitle " 16.1.     <forgiving-selector-list>  and  <forgiving-relative-selector-list>    "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-grammar ;
+    rdfs:label "16.1. <forgiving-selector-list> and <forgiving-relative-selector-list>"@en .
+
+selectors:Clause-api-hooks a cov:Clause ;
+    cov:clauseNumber "api-hooks" ;
+    cov:clauseTitle " 17.    API Hooks   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "17. API Hooks"@en .
+
+selectors:Clause-parse-selector a cov:Clause ;
+    cov:clauseNumber "parse-selector" ;
+    cov:clauseTitle " 17.1.    Parse A Selector   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-api-hooks ;
+    rdfs:label "17.1. Parse A Selector"@en .
+
+selectors:Clause-parse-relative-selector a cov:Clause ;
+    cov:clauseNumber "parse-relative-selector" ;
+    cov:clauseTitle " 17.2.    Parse A Relative Selector   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-api-hooks ;
+    rdfs:label "17.2. Parse A Relative Selector"@en .
+
+selectors:Clause-match-against-element a cov:Clause ;
+    cov:clauseNumber "match-against-element" ;
+    cov:clauseTitle " 17.3.    Match a Selector Against an Element   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-api-hooks ;
+    rdfs:label "17.3. Match a Selector Against an Element"@en .
+
+selectors:Clause-match-against-pseudo-element a cov:Clause ;
+    cov:clauseNumber "match-against-pseudo-element" ;
+    cov:clauseTitle " 17.4.    Match a Selector Against a Pseudo-element   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-api-hooks ;
+    rdfs:label "17.4. Match a Selector Against a Pseudo-element"@en .
+
+selectors:Clause-match-against-tree a cov:Clause ;
+    cov:clauseNumber "match-against-tree" ;
+    cov:clauseTitle " 17.5.    Match a Selector Against a Tree   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-api-hooks ;
+    rdfs:label "17.5. Match a Selector Against a Tree"@en .
+
+selectors:Clause-dom-mapping a cov:Clause ;
+    cov:clauseNumber "dom-mapping" ;
+    cov:clauseTitle "  Appendix A: Guidance on Mapping Source Documents & Data to an Element Tree   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Appendix A: Guidance on Mapping Source Documents & Data to an Element Tree"@en .
+
+selectors:Clause-compat a cov:Clause ;
+    cov:clauseNumber "compat" ;
+    cov:clauseTitle "  Appendix B: Obsolete but Required  -webkit-  Parsing Quirks for Web Compat   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Appendix B: Obsolete but Required -webkit- Parsing Quirks for Web Compat"@en .
+
+selectors:Clause-visited-privacy a cov:Clause ;
+    cov:clauseNumber "visited-privacy" ;
+    cov:clauseTitle "  Appendix C: Example Privacy-Preserving  :visited  Restrictions   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Appendix C: Example Privacy-Preserving :visited Restrictions"@en .
+
+selectors:Clause-changes a cov:Clause ;
+    cov:clauseNumber "changes" ;
+    cov:clauseTitle " 18.    Changes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "18. Changes"@en .
+
+selectors:Clause-changes-2022-11 a cov:Clause ;
+    cov:clauseNumber "changes-2022-11" ;
+    cov:clauseTitle " 18.1.    Changes since the 11 November 2022 Working Draft   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.1. Changes since the 11 November 2022 Working Draft"@en .
+
+selectors:Clause-changes-2022-05 a cov:Clause ;
+    cov:clauseNumber "changes-2022-05" ;
+    cov:clauseTitle " 18.2.    Changes since the 7 May 2022 Working Draft   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.2. Changes since the 7 May 2022 Working Draft"@en .
+
+selectors:Clause-changes-2018-11 a cov:Clause ;
+    cov:clauseNumber "changes-2018-11" ;
+    cov:clauseTitle " 18.3.    Changes since the 21 November 2018 Working Draft   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.3. Changes since the 21 November 2018 Working Draft"@en .
+
+selectors:Clause-changes-2018-02 a cov:Clause ;
+    cov:clauseNumber "changes-2018-02" ;
+    cov:clauseTitle " 18.4.    Changes since the 2 February 2018 Working Draft   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.4. Changes since the 2 February 2018 Working Draft"@en .
+
+selectors:Clause-changes-2013 a cov:Clause ;
+    cov:clauseNumber "changes-2013" ;
+    cov:clauseTitle " 18.5.    Changes since the 2 May 2013 Working Draft   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.5. Changes since the 2 May 2013 Working Draft"@en .
+
+selectors:Clause-changes-2012 a cov:Clause ;
+    cov:clauseNumber "changes-2012" ;
+    cov:clauseTitle " 18.6.    Changes since the 23 August 2012 Working Draft   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.6. Changes since the 23 August 2012 Working Draft"@en .
+
+selectors:Clause-changes-2011 a cov:Clause ;
+    cov:clauseNumber "changes-2011" ;
+    cov:clauseTitle " 18.7.    Changes since the 29 September 2011 Working Draft   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.7. Changes since the 29 September 2011 Working Draft"@en .
+
+selectors:Clause-changes-level-3 a cov:Clause ;
+    cov:clauseNumber "changes-level-3" ;
+    cov:clauseTitle " 18.8.    Changes Since Level 3   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-changes ;
+    rdfs:label "18.8. Changes Since Level 3"@en .
+
+selectors:Clause-acknowledgements a cov:Clause ;
+    cov:clauseNumber "acknowledgements" ;
+    cov:clauseTitle " 19.    Acknowledgements   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "19. Acknowledgements"@en .
+
+selectors:Clause-privacy a cov:Clause ;
+    cov:clauseNumber "privacy" ;
+    cov:clauseTitle " Privacy Considerations   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Privacy Considerations"@en .
+
+selectors:Clause-security a cov:Clause ;
+    cov:clauseNumber "security" ;
+    cov:clauseTitle " Security Considerations   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Security Considerations"@en .
+
+selectors:Clause-w3c-conformance a cov:Clause ;
+    cov:clauseNumber "w3c-conformance" ;
+    cov:clauseTitle "  Conformance   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Conformance"@en .
+
+selectors:Clause-w3c-conventions a cov:Clause ;
+    cov:clauseNumber "w3c-conventions" ;
+    cov:clauseTitle "  Document conventions   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-w3c-conformance ;
+    rdfs:label "Document conventions"@en .
+
+selectors:Clause-w3c-conformance-classes a cov:Clause ;
+    cov:clauseNumber "w3c-conformance-classes" ;
+    cov:clauseTitle "  Conformance classes   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-w3c-conformance ;
+    rdfs:label "Conformance classes"@en .
+
+selectors:Clause-w3c-partial a cov:Clause ;
+    cov:clauseNumber "w3c-partial" ;
+    cov:clauseTitle "  Partial implementations   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-w3c-conformance ;
+    rdfs:label "Partial implementations"@en .
+
+selectors:Clause-w3c-conform-future-proofing a cov:Clause ;
+    cov:clauseNumber "w3c-conform-future-proofing" ;
+    cov:clauseTitle "  Implementations of Unstable and Proprietary Features   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-w3c-partial ;
+    rdfs:label "Implementations of Unstable and Proprietary Features"@en .
+
+selectors:Clause-w3c-testing a cov:Clause ;
+    cov:clauseNumber "w3c-testing" ;
+    cov:clauseTitle "  Non-experimental implementations   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-w3c-conformance ;
+    rdfs:label "Non-experimental implementations"@en .
+
+selectors:Clause-index a cov:Clause ;
+    cov:clauseNumber "index" ;
+    cov:clauseTitle " Index   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Index"@en .
+
+selectors:Clause-index-defined-here a cov:Clause ;
+    cov:clauseNumber "index-defined-here" ;
+    cov:clauseTitle " Terms defined by this specification   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-index ;
+    rdfs:label "Terms defined by this specification"@en .
+
+selectors:Clause-index-defined-elsewhere a cov:Clause ;
+    cov:clauseNumber "index-defined-elsewhere" ;
+    cov:clauseTitle " Terms defined by reference   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-index ;
+    rdfs:label "Terms defined by reference"@en .
+
+selectors:Clause-references a cov:Clause ;
+    cov:clauseNumber "references" ;
+    cov:clauseTitle " References   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf false ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "References"@en .
+
+selectors:Clause-normative a cov:Clause ;
+    cov:clauseNumber "normative" ;
+    cov:clauseTitle " Normative References   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-references ;
+    rdfs:label "Normative References"@en .
+
+selectors:Clause-informative a cov:Clause ;
+    cov:clauseNumber "informative" ;
+    cov:clauseTitle " Informative References   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-references ;
+    rdfs:label "Informative References"@en .
+
+selectors:Clause-issues-index a cov:Clause ;
+    cov:clauseNumber "issues-index" ;
+    cov:clauseTitle " Issues Index   "@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P3" ;
+    cov:isLeaf true ;
+    cov:parentClause selectors:Clause-title ;
+    rdfs:label "Issues Index"@en .

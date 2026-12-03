@@ -1,0 +1,138 @@
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Citation record. Not loaded by the reasoner.
+# This module imports the citation vocabulary only. It does not import the spine.
+# A different edition is a citation. Selectors Level 4 has no modeledBy.
+
+<https://hiltonroscoe.com/ns/gufo/selectors#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ;
+    rdfs:label "Selectors citation record"@en ;
+    rdfs:comment "Cited editions for the Recommendation of 6 November 2018. The citation vocabulary is imported here and not from the spine."@en .
+
+<https://hiltonroscoe.com/ns/gufo/selectors#> cit:modeledEdition "Selectors Level 3, W3C Recommendation 6 November 2018" .
+
+# --- other editions of this recommendation (T2) ----------------------------
+
+selectors:selectorsPr20180911 a markup:ReferencedPublication ;
+    rdfs:label "Selectors Level 3, Proposed Recommendation 11 September 2018"@en ;
+    cit:citedEdition "W3C Proposed Recommendation 11 September 2018" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/selectors#> ;
+    rdfs:comment "The previous version named by the Recommendation. Cited, not imported."@en .
+
+selectors:selectorsRec20110929 a markup:ReferencedPublication ;
+    rdfs:label "Selectors Level 3, Recommendation 29 September 2011"@en ;
+    cit:citedEdition "W3C Recommendation 29 September 2011" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/selectors#> ;
+    rdfs:comment "The earlier Recommendation this edition supersedes. Cited, not imported."@en .
+
+# --- Level 4 member (recorded, not axiomatized) ----------------------------
+
+selectors:selectorsLevel4 a markup:ReferencedPublication ;
+    rdfs:label "Selectors Level 4"@en ;
+    cit:citedEdition "W3C Working Draft 22 January 2026" ;
+    rdfs:comment "Member of this repository. Not the tracked Recommendation. Pinned at references/wd-selectors-4-20260122.html. No modeledBy. No Level 4 class."@en .
+
+# --- normative references ---------------------------------------------------
+
+selectors:css21 a markup:ReferencedPublication ;
+    rdfs:label "CSS 2.1"@en ;
+    cit:citedEdition "Cascading Style Sheets Level 2 Revision 1 (CSS 2.1) Specification, W3C Recommendation 7 June 2011" ;
+    rdfs:comment "Normative. gufo-css-core tracks that date and is not on main. No import of https://hiltonroscoe.com/ns/gufo/css#. No modeledBy."@en .
+
+selectors:cssNamespaces a markup:ReferencedPublication ;
+    rdfs:label "CSS Namespaces Module Level 3"@en ;
+    cit:citedEdition "CSS Namespaces Module Level 3. Bibliography prose dates 29 September 2011. The link target is the Recommendation of 20 March 2014." ;
+    rdfs:comment "Normative. No repository. Prefix binding is not redeclared here."@en .
+
+selectors:unicode62 a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, Version 6.2, as updated"@en ;
+    cit:citedEdition "Unicode Version 6.2.0 (2012), as updated from time to time" ;
+    rdfs:comment "Normative for the scanner's character classes. No local character table. Citation."@en .
+
+# --- informative references with an ontology of a different edition (T2) ---
+
+selectors:bcp47 a markup:ReferencedPublication ;
+    rdfs:label "BCP 47"@en ;
+    cit:citedEdition "Tags for Identifying Languages, September 2009, BCP 47, currently represented by RFC 5646, or its successor" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/bcp47#> ;
+    rdfs:comment "Informative. The :lang() argument need not be a valid language name."@en .
+
+<https://hiltonroscoe.com/ns/gufo/bcp47#> cit:modeledEdition "RFC 5646 (September 2009) and RFC 4647 (September 2006)" .
+
+selectors:mathml3 a markup:ReferencedPublication ;
+    rdfs:label "MathML 3.0 2nd Edition"@en ;
+    cit:citedEdition "Mathematical Markup Language (MathML) Version 3.0 2nd Edition, 10 April 2014" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/mathml#> ;
+    rdfs:comment "Informative profile example. The MathML ontology models a different document."@en .
+
+<https://hiltonroscoe.com/ns/gufo/mathml#> cit:modeledEdition "MathML Core, W3C Candidate Recommendation Snapshot, 24 June 2025" .
+
+selectors:svg11 a markup:ReferencedPublication ;
+    rdfs:label "SVG 1.1 Second Edition"@en ;
+    cit:citedEdition "Scalable Vector Graphics (SVG) 1.1 (Second Edition), 16 August 2011" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/svg2#> ;
+    rdfs:comment "Informative profile example. The SVG ontology models SVG 2, not SVG 1.1."@en .
+
+<https://hiltonroscoe.com/ns/gufo/svg2#> cit:modeledEdition "Scalable Vector Graphics (SVG) 2, W3C Candidate Recommendation Snapshot, 6 October 2026" .
+
+selectors:xml10 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 Fifth Edition"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fifth Edition), 26 November 2008" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Informative examples. Same document and date as the XML ontology. Not an import. The subject element is aligned, not subclassed."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
+
+selectors:xmlNames a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 Third Edition"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "Informative. A selector prefix is not an xmlns declaration. Not an import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
+
+# --- informative references with no imported ontology (T4) -----------------
+
+selectors:css1 a markup:ReferencedPublication ;
+    rdfs:label "CSS1"@en ;
+    cit:citedEdition "Cascading Style Sheets (CSS1) Level 1 Specification, W3C Recommendation 11 April 2008" ;
+    rdfs:comment "Informative. Selectors Level 1 is the subset defined there. Citation."@en .
+
+selectors:domLevel3 a markup:ReferencedPublication ;
+    rdfs:label "DOM Level 3 Core"@en ;
+    cit:citedEdition "Document Object Model (DOM) Level 3 Core Specification, W3C Recommendation 7 April 2004" ;
+    rdfs:comment "Informative. gufo-dom is not on main and tracks a different edition. No import of https://hiltonroscoe.com/ns/gufo/dom#."@en .
+
+selectors:html401 a markup:ReferencedPublication ;
+    rdfs:label "HTML 4.01"@en ;
+    cit:citedEdition "HTML 4.01 Specification, W3C Recommendation 24 December 1999" ;
+    rdfs:comment "Informative examples. Citation."@en .
+
+selectors:html5 a markup:ReferencedPublication ;
+    rdfs:label "HTML5"@en ;
+    cit:citedEdition "HTML5, W3C Recommendation 28 October 2014" ;
+    rdfs:comment "Informative examples. Citation."@en .
+
+selectors:stts3 a markup:ReferencedPublication ;
+    rdfs:label "STTS3"@en ;
+    cit:citedEdition "Simple Tree Transformation Sheets 3, W3C Submission 11 November 1998" ;
+    rdfs:comment "Informative profile example. Citation."@en .
+
+selectors:uax29 a markup:ReferencedPublication ;
+    rdfs:label "UAX #29"@en ;
+    cit:citedEdition "Unicode Standard Annex #29, Unicode Text Segmentation, 12 September 2012" ;
+    rdfs:comment "Informative. Citation."@en .
+
+selectors:flex a markup:ReferencedPublication ;
+    rdfs:label "Flex"@en ;
+    cit:citedEdition "Flex: The Lexical Scanner Generator, Version 2.3.7" ;
+    rdfs:comment "Normative tool citation for the scanner notation. The scanner is not axiomatized."@en .
+
+selectors:yacc a markup:ReferencedPublication ;
+    rdfs:label "Yacc"@en ;
+    cit:citedEdition "YACC - Yet another compiler compiler, 1975" ;
+    rdfs:comment "Normative tool citation for the grammar notation. Citation."@en .
