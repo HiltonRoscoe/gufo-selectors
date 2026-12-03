@@ -1,0 +1,39 @@
+machine MatchSubject_flag /* Superposition. phase is retained. subjectFlag is the machine view of the element having become a subject. The gluing invariant is phase = subject exactly when subjectFlag is TRUE. */
+
+refines MatchSubject
+
+sees SelectorsMatching
+
+variables
+  phase /* Retained from MatchSubject. */
+  subjectFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag subjectFlag∈BOOL
+  @glue phase=subject⇔subjectFlag=TRUE /* Gluing invariant. Subject is exactly a completed match. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_flag subjectFlag ≔ FALSE
+  end
+
+  event match /* Same guards as the abstract event. Sets the flag as the phase becomes subject. */
+  refines match
+  any selector element tree agent holds
+  where
+  @grd_phase phase=pending
+  @grd_selector selector∈Selector
+  @grd_element element∈Element
+  @grd_tree tree∈Tree
+  @grd_agent agent∈Agent
+  @grd_holds_type holds∈BOOL
+  @grd_holds holds=TRUE
+  then
+  @act_phase phase ≔ subject
+  @act_flag subjectFlag ≔ TRUE
+  end
+
+end

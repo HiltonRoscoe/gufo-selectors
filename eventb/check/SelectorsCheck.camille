@@ -1,0 +1,14 @@
+context SelectorsCheck /* Carriers for clause 6-6-4-2. The checked phase is machine state. */
+
+sets
+  Element /* Individuals of selectors:SubjectElement. The element is not the selector pattern. */
+  Phase /* clear or checked. Not an OWL class. */
+
+constants
+  clear
+  checked
+
+axioms
+  @phases partition(Phase,{clear},{checked}) /* The phases are distinct and exhaust Phase. */
+
+end

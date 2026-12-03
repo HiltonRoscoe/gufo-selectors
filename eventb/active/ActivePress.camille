@@ -1,0 +1,28 @@
+machine ActivePress /* Abstract machine for clause 6-6-1-2. Active applies while the user activates the element with the primary control. */
+
+sees SelectorsActive
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  end
+
+  event press /* The user activates the element with the primary activation control, so active applies. */
+  any element primary
+  where
+  @grd_phase phase=idle
+  @grd_element element∈Element
+  @grd_primary_type primary∈BOOL
+  @grd_primary primary=TRUE
+  then
+  @act_phase phase ≔ engaged
+  end
+
+end

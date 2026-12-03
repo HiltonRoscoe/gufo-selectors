@@ -1,0 +1,744 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix selectors: <https://hiltonroscoe.com/ns/gufo/selectors#> .
+
+# Sentences of Selectors Level 3 considered for Rodin.
+# Not part of the reasoned ontology. selectors.ttl does not import this
+# document or the vocabulary. Rows name OWL IRIs. They do not owl:imports
+# the language module.
+# The vocabulary is https://hiltonroscoe.com/ns/gufo/eventb-coverage# in HiltonRoscoe/gufo-eventb-coverage.
+
+<https://hiltonroscoe.com/ns/gufo/selectors#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "Selectors Event-B coverage"@en ;
+    rdfs:comment "Sentences of Selectors Level 3 considered for Rodin. Developments are the directories under eventb/."@en .
+
+
+# --- matching (clause 4-selector-syntax) --------------------------------
+
+selectors:EventB-match-selector a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#Selector> ;
+    ebcov:rodinComponent "SelectorsMatching.buc" ;
+    ebcov:rodinElement "Selector" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#Selector; class: Classification; claim: carrier set. The set names selector individuals. An empty pattern is not a member."@en ;
+    rdfs:label "matching selector carrier"@en .
+
+selectors:EventB-match-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsMatching.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the matching event."@en ;
+    rdfs:label "matching element carrier"@en .
+
+selectors:EventB-match-tree a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#ElementTree> ;
+    ebcov:rodinComponent "SelectorsMatching.buc" ;
+    ebcov:rodinElement "Tree" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#ElementTree; class: Classification; claim: carrier set. The document tree stays distinct from the element."@en ;
+    rdfs:label "matching tree carrier"@en .
+
+selectors:EventB-match-agent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#UserAgent> ;
+    ebcov:rodinComponent "SelectorsMatching.buc" ;
+    ebcov:rodinElement "Agent" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#UserAgent; class: Classification; claim: carrier set. The user agent stays distinct from the matching event."@en ;
+    rdfs:label "matching agent carrier"@en .
+
+selectors:EventB-match-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsMatching.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending subject. Axiom phases partitions Phase into pending and subject. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "matching phase"@en .
+
+selectors:EventB-match a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "machine" ;
+    ebcov:clauseNumber "12-conformance-and-requirements" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "MatchSubject.bum" ;
+    ebcov:rodinElement "match" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "selector∈Selector" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "tree∈Tree" ;
+    ebcov:guard "agent∈Agent" ;
+    ebcov:guard "holds∈BOOL" ;
+    ebcov:guard "holds=TRUE" ;
+    ebcov:action "phase ≔ subject" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/selectors#Matching; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: pending and the element satisfies the selector, after subject. Section 4 represents an element that satisfies a selector as a subject of that selector. selector in Selector excludes an empty pattern and any other invalid pattern from section 12, because those patterns are not selectors. holds is machine state for that enabling condition. The agent is not the event. This development records one test."@en ;
+    rdfs:label "matching event"@en .
+
+selectors:EventB-match-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "MatchSubject_flag.bum" ;
+    ebcov:rodinElement "match" ;
+    ebcov:refines "match" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "selector∈Selector" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "tree∈Tree" ;
+    ebcov:guard "agent∈Agent" ;
+    ebcov:guard "holds∈BOOL" ;
+    ebcov:guard "holds=TRUE" ;
+    ebcov:action "phase ≔ subject" ;
+    ebcov:action "subjectFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/selectors#Matching; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: pending and the element satisfies the selector, after subject. The concrete event sets the flag as the phase becomes subject."@en ;
+    rdfs:label "matching refinement"@en .
+
+selectors:EventB-match-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "MatchSubject_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals subject exactly when the flag is true. The flag is machine state, not a second element class."@en ;
+    rdfs:label "matching gluing invariant"@en .
+
+selectors:EventB-match-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MatchSubject_flag.bum" ;
+    ebcov:rodinElement "subjectFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a completed match. The variable is not a gUFO class."@en ;
+    rdfs:label "matching flag"@en .
+
+selectors:EventB-match-subset a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/selectors#Matching; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Shape; claim: order last sequence then the whole selector. Section 4 says prepending a sequence and a combinator adds constraints, so the subjects of a selector stay inside the elements represented by the last sequence. The sequences are present together. The shape is not a phase."@en ;
+    rdfs:label "matching subset shape"@en .
+
+selectors:EventB-match-escape a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/css#. Section 4 points at the CSS 2.1 character escapes. This ontology does not import that ontology, and this development does not name a CSS class."@en ;
+    rdfs:label "matching escapes"@en .
+
+selectors:EventB-match-prefix a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-selector-syntax" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 4 leaves the prefix-declaration mechanism to the host language. The edition does not choose one declaration after-state when the host does specify a mechanism."@en ;
+    rdfs:label "matching prefix declaration"@en .
+
+
+# --- visit (clause 6-6-1-1-the-link-pseudo-classes-link-and-visited) ---
+
+selectors:EventB-visit-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsVisit.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "visit element carrier"@en .
+
+selectors:EventB-visit-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsVisit.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition unvisited visited. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "visit phase"@en .
+
+selectors:EventB-visit a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "VisitLink.bum" ;
+    ebcov:rodinElement "visit" ;
+    ebcov:guard "phase=unvisited" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ visited" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: unvisited, after visited. Section 6.6.1.1 applies :link before a visit and :visited once the link has been visited. The phases are machine state. They are not the selector individuals linkPseudo and visitedPseudo."@en ;
+    rdfs:label "visit event"@en .
+
+selectors:EventB-visit-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "VisitLink_flag.bum" ;
+    ebcov:rodinElement "visit" ;
+    ebcov:refines "visit" ;
+    ebcov:guard "phase=unvisited" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ visited" ;
+    ebcov:action "visitedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: unvisited, after visited. Section 6.6.1.1 applies :link before a visit and :visited once the link has been visited. The phases are machine state. They are not the selector individuals linkPseudo and visitedPseudo. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "visit refinement"@en .
+
+selectors:EventB-visit-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VisitLink_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals visited exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "visit gluing invariant"@en .
+
+selectors:EventB-visit-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VisitLink_flag.bum" ;
+    ebcov:rodinElement "visitedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "visit flag"@en .
+
+
+# --- hover (clause 6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus) ---
+
+selectors:EventB-hover-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsHover.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "hover element carrier"@en .
+
+selectors:EventB-hover-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsHover.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition resting hovering. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "hover phase"@en .
+
+selectors:EventB-hover a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "HoverDesignate.bum" ;
+    ebcov:rodinElement "designate" ;
+    ebcov:guard "phase=resting" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ hovering" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: resting, after hovering. Section 6.6.1.2 applies hover while the user designates the element."@en ;
+    rdfs:label "hover event"@en .
+
+selectors:EventB-hover-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "HoverDesignate_flag.bum" ;
+    ebcov:rodinElement "designate" ;
+    ebcov:refines "designate" ;
+    ebcov:guard "phase=resting" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ hovering" ;
+    ebcov:action "hoverFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: resting, after hovering. Section 6.6.1.2 applies hover while the user designates the element. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "hover refinement"@en .
+
+selectors:EventB-hover-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HoverDesignate_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals hovering exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "hover gluing invariant"@en .
+
+selectors:EventB-hover-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HoverDesignate_flag.bum" ;
+    ebcov:rodinElement "hoverFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "hover flag"@en .
+
+
+# --- hover-end (clause 6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus) ---
+
+selectors:EventB-hover-end-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsHoverEnd.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "hover-end element carrier"@en .
+
+selectors:EventB-hover-end-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsHoverEnd.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition hovering resting. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "hover-end phase"@en .
+
+selectors:EventB-hover-end a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "HoverWithdraw.bum" ;
+    ebcov:rodinElement "withdraw" ;
+    ebcov:guard "phase=hovering" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ resting" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: hovering, after resting. Section 6.6.1.2 stops applying hover when the user no longer designates the element."@en ;
+    rdfs:label "hover-end event"@en .
+
+selectors:EventB-hover-end-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "HoverWithdraw_flag.bum" ;
+    ebcov:rodinElement "withdraw" ;
+    ebcov:refines "withdraw" ;
+    ebcov:guard "phase=hovering" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ resting" ;
+    ebcov:action "restFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: hovering, after resting. Section 6.6.1.2 stops applying hover when the user no longer designates the element. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "hover-end refinement"@en .
+
+selectors:EventB-hover-end-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HoverWithdraw_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals resting exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "hover-end gluing invariant"@en .
+
+selectors:EventB-hover-end-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "HoverWithdraw_flag.bum" ;
+    ebcov:rodinElement "restFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "hover-end flag"@en .
+
+
+# --- active (clause 6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus) ---
+
+selectors:EventB-active-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsActive.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "active element carrier"@en .
+
+selectors:EventB-active-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsActive.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition idle engaged. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "active phase"@en .
+
+selectors:EventB-active a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "ActivePress.bum" ;
+    ebcov:rodinElement "press" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "primary∈BOOL" ;
+    ebcov:guard "primary=TRUE" ;
+    ebcov:action "phase ≔ engaged" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: idle and the primary control, after engaged. Section 6.6.1.2 applies active during activation by the primary control."@en ;
+    rdfs:label "active event"@en .
+
+selectors:EventB-active-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "ActivePress_flag.bum" ;
+    ebcov:rodinElement "press" ;
+    ebcov:refines "press" ;
+    ebcov:guard "phase=idle" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:guard "primary∈BOOL" ;
+    ebcov:guard "primary=TRUE" ;
+    ebcov:action "phase ≔ engaged" ;
+    ebcov:action "activeFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: idle and the primary control, after engaged. Section 6.6.1.2 applies active during activation by the primary control. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "active refinement"@en .
+
+selectors:EventB-active-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActivePress_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals engaged exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "active gluing invariant"@en .
+
+selectors:EventB-active-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActivePress_flag.bum" ;
+    ebcov:rodinElement "activeFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "active flag"@en .
+
+
+# --- active-end (clause 6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus) ---
+
+selectors:EventB-active-end-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsActiveEnd.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "active-end element carrier"@en .
+
+selectors:EventB-active-end-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsActiveEnd.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition engaged idle. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "active-end phase"@en .
+
+selectors:EventB-active-end a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "ActiveRelease.bum" ;
+    ebcov:rodinElement "release" ;
+    ebcov:guard "phase=engaged" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ idle" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: engaged, after idle. Section 6.6.1.2 stops applying active when the activation ends."@en ;
+    rdfs:label "active-end event"@en .
+
+selectors:EventB-active-end-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "ActiveRelease_flag.bum" ;
+    ebcov:rodinElement "release" ;
+    ebcov:refines "release" ;
+    ebcov:guard "phase=engaged" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ idle" ;
+    ebcov:action "idleFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: engaged, after idle. Section 6.6.1.2 stops applying active when the activation ends. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "active-end refinement"@en .
+
+selectors:EventB-active-end-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActiveRelease_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals idle exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "active-end gluing invariant"@en .
+
+selectors:EventB-active-end-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ActiveRelease_flag.bum" ;
+    ebcov:rodinElement "idleFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "active-end flag"@en .
+
+
+# --- focus (clause 6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus) ---
+
+selectors:EventB-focus-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsFocus.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "focus element carrier"@en .
+
+selectors:EventB-focus-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsFocus.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition blurred focused. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "focus phase"@en .
+
+selectors:EventB-focus a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "FocusTake.bum" ;
+    ebcov:rodinElement "takeFocus" ;
+    ebcov:guard "phase=blurred" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ focused" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: blurred, after focused. Section 6.6.1.2 applies focus while the element has the focus."@en ;
+    rdfs:label "focus event"@en .
+
+selectors:EventB-focus-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "FocusTake_flag.bum" ;
+    ebcov:rodinElement "takeFocus" ;
+    ebcov:refines "takeFocus" ;
+    ebcov:guard "phase=blurred" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ focused" ;
+    ebcov:action "focusFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: blurred, after focused. Section 6.6.1.2 applies focus while the element has the focus. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "focus refinement"@en .
+
+selectors:EventB-focus-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FocusTake_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals focused exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "focus gluing invariant"@en .
+
+selectors:EventB-focus-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FocusTake_flag.bum" ;
+    ebcov:rodinElement "focusFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "focus flag"@en .
+
+
+# --- focus-end (clause 6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus) ---
+
+selectors:EventB-focus-end-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsFocusEnd.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "focus-end element carrier"@en .
+
+selectors:EventB-focus-end-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsFocusEnd.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition focused blurred. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "focus-end phase"@en .
+
+selectors:EventB-focus-end a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "FocusLose.bum" ;
+    ebcov:rodinElement "loseFocus" ;
+    ebcov:guard "phase=focused" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ blurred" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: focused, after blurred. Section 6.6.1.2 stops applying focus when the element loses the focus."@en ;
+    rdfs:label "focus-end event"@en .
+
+selectors:EventB-focus-end-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "FocusLose_flag.bum" ;
+    ebcov:rodinElement "loseFocus" ;
+    ebcov:refines "loseFocus" ;
+    ebcov:guard "phase=focused" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ blurred" ;
+    ebcov:action "blurFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: focused, after blurred. Section 6.6.1.2 stops applying focus when the element loses the focus. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "focus-end refinement"@en .
+
+selectors:EventB-focus-end-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FocusLose_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals blurred exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "focus-end gluing invariant"@en .
+
+selectors:EventB-focus-end-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "FocusLose_flag.bum" ;
+    ebcov:rodinElement "blurFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "focus-end flag"@en .
+
+
+# --- check (clause 6-6-4-2-the-checked-pseudo-class) ---
+
+selectors:EventB-check-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsCheck.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "check element carrier"@en .
+
+selectors:EventB-check-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsCheck.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition clear checked. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "check phase"@en .
+
+selectors:EventB-check a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "CheckMark.bum" ;
+    ebcov:rodinElement "markChecked" ;
+    ebcov:guard "phase=clear" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ checked" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: clear, after checked. Section 6.6.4.2 applies checked when the element is toggled on. No HTML attribute class is named."@en ;
+    rdfs:label "check event"@en .
+
+selectors:EventB-check-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "CheckMark_flag.bum" ;
+    ebcov:rodinElement "markChecked" ;
+    ebcov:refines "markChecked" ;
+    ebcov:guard "phase=clear" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ checked" ;
+    ebcov:action "checkedFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: clear, after checked. Section 6.6.4.2 applies checked when the element is toggled on. No HTML attribute class is named. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "check refinement"@en .
+
+selectors:EventB-check-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CheckMark_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals checked exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "check gluing invariant"@en .
+
+selectors:EventB-check-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CheckMark_flag.bum" ;
+    ebcov:rodinElement "checkedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "check flag"@en .
+
+
+# --- uncheck (clause 6-6-4-2-the-checked-pseudo-class) ---
+
+selectors:EventB-uncheck-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "context" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "SelectorsUncheck.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Classification; claim: carrier set. The element stays distinct from the selector pattern."@en ;
+    rdfs:label "uncheck element carrier"@en .
+
+selectors:EventB-uncheck-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SelectorsUncheck.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition checked clear. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "uncheck phase"@en .
+
+selectors:EventB-uncheck a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "machine" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "CheckClear.bum" ;
+    ebcov:rodinElement "clearChecked" ;
+    ebcov:guard "phase=checked" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ clear" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: checked, after clear. Section 6.6.4.2 stops applying checked when the user toggles the element off."@en ;
+    rdfs:label "uncheck event"@en .
+
+selectors:EventB-uncheck-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "refinement" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement> ;
+    ebcov:rodinComponent "CheckClear_flag.bum" ;
+    ebcov:rodinElement "clearChecked" ;
+    ebcov:refines "clearChecked" ;
+    ebcov:guard "phase=checked" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ clear" ;
+    ebcov:action "clearFlag ≔ TRUE" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SubjectElement; class: Transition; claim: checked, after clear. Section 6.6.4.2 stops applying checked when the user toggles the element off. The concrete event sets the flag as the phase changes."@en ;
+    rdfs:label "uncheck refinement"@en .
+
+selectors:EventB-uncheck-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CheckClear_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals clear exactly when the flag is true. The flag is machine state, not a second class."@en ;
+    rdfs:label "uncheck gluing invariant"@en .
+
+selectors:EventB-uncheck-flag-var a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-2-the-checked-pseudo-class" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "CheckClear_flag.bum" ;
+    ebcov:rodinElement "clearFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of the completed change. The variable is not a gUFO class."@en ;
+    rdfs:label "uncheck flag"@en .
+
+
+selectors:EventB-group-union a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-groups-of-selectors" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject <https://hiltonroscoe.com/ns/gufo/selectors#SelectorGroup> ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/selectors#Matching; carrier: https://hiltonroscoe.com/ns/gufo/selectors#SelectorGroup; class: Shape; claim: order each member then the group. Section 5 represents a comma list as the union of its members, and one invalid member makes the group invalid. The members are present together. The shape is not a phase."@en ;
+    rdfs:label "selector group union"@en .
+
+# --- determined omissions ------------------------------------------------
+
+selectors:EventB-visit-return a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.6.1.1 says a user agent may, after some time, return a visited link to the unvisited state. The edition does not choose that return."@en ;
+    rdfs:label "visit may return"@en .
+
+selectors:EventB-visit-privacy a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-1-the-link-pseudo-classes-link-and-visited" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.6.1.1 says a user agent may treat every link as unvisited, or take other privacy measures. The edition does not choose one of those outcomes."@en ;
+    rdfs:label "visit privacy choice"@en .
+
+selectors:EventB-hover-parent a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.6.1.2 does not say whether the parent of a hover or active element is in that same state."@en ;
+    rdfs:label "hover parent undefined"@en .
+
+selectors:EventB-active-limits a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.6.1.2 says document-language or implementation limits may decide which elements can become active or acquire focus. The edition does not choose those elements."@en ;
+    rdfs:label "active and focus limits"@en .
+
+selectors:EventB-hover-device a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-1-2-the-user-action-pseudo-classes-hover-active-and-focus" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/selectors#DeviceLimitation; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/selectors#Nonconformance. A user agent without interactive media does not have to support hover. Section 12 says a device limitation is not nonconformance. That disjointness stays in the ontology."@en ;
+    rdfs:label "hover device limitation"@en .
+
+selectors:EventB-enabled-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-6-4-1-the-enabled-and-disabled-pseudo-classes" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 6.6.4.1 says the enabled and disabled states are language-dependent. The edition does not choose a selectors event that moves an element between them."@en ;
+    rdfs:label "enabled state is language-dependent"@en .

@@ -1,0 +1,14 @@
+context SelectorsHover /* Carriers for the hover half of clause 6-6-1-2. */
+
+sets
+  Element /* Individuals of selectors:SubjectElement. The element is not the selector pattern. */
+  Phase /* resting or hovering. Not an OWL class. */
+
+constants
+  resting
+  hovering
+
+axioms
+  @phases partition(Phase,{resting},{hovering}) /* The phases are distinct and exhaust Phase. */
+
+end

@@ -1,0 +1,36 @@
+machine ActivePress_flag /* Superposition. activeFlag records that active applies. */
+
+refines ActivePress
+
+sees SelectorsActive
+
+variables
+  phase /* Retained from ActivePress. */
+  activeFlag /* Machine view of the after-state. Not a new OWL class. */
+
+invariants
+  @typing_phase phase∈Phase
+  @typing_flag activeFlag∈BOOL
+  @glue phase=engaged⇔activeFlag=TRUE /* Gluing invariant. engaged is exactly a completed press. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ idle
+  @init_flag activeFlag ≔ FALSE
+  end
+
+  event press /* Same guards as the abstract event. Sets the flag as the phase changes. */
+  refines press
+  any element primary
+  where
+  @grd_phase phase=idle
+  @grd_element element∈Element
+  @grd_primary_type primary∈BOOL
+  @grd_primary primary=TRUE
+  then
+  @act_phase phase ≔ engaged
+  @act_flag activeFlag ≔ TRUE
+  end
+
+end

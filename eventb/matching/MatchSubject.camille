@@ -1,0 +1,31 @@
+machine MatchSubject /* Abstract machine for clause 4-selector-syntax. selectors:Matching tests one selector against one element. The event is enabled only when the pattern is a selector and the element satisfies that selector. Afterwards the element is a subject. This development records one test. */
+
+sees SelectorsMatching
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event match /* The element is a subject of the selector. The agent, the tree, the selector, and the element stay distinct individuals. */
+  any selector element tree agent holds
+  where
+  @grd_phase phase=pending
+  @grd_selector selector∈Selector
+  @grd_element element∈Element
+  @grd_tree tree∈Tree
+  @grd_agent agent∈Agent
+  @grd_holds_type holds∈BOOL
+  @grd_holds holds=TRUE
+  then
+  @act_phase phase ≔ subject
+  end
+
+end

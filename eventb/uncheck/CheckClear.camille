@@ -1,0 +1,26 @@
+machine CheckClear /* Abstract machine for clause 6-6-4-2. Checked stops applying when the element is toggled off. */
+
+sees SelectorsUncheck
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ checked
+  end
+
+  event clearChecked /* The user toggles the element off, so checked no longer applies. */
+  any element
+  where
+  @grd_phase phase=checked
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ clear
+  end
+
+end

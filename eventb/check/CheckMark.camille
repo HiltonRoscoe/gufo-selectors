@@ -1,0 +1,26 @@
+machine CheckMark /* Abstract machine for clause 6-6-4-2. Checked applies when the element is toggled on. */
+
+sees SelectorsCheck
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ clear
+  end
+
+  event markChecked /* The element is toggled on, so checked applies. The HTML attribute that can start this state is not named. */
+  any element
+  where
+  @grd_phase phase=clear
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ checked
+  end
+
+end

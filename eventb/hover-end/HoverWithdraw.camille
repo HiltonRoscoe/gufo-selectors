@@ -1,0 +1,26 @@
+machine HoverWithdraw /* Abstract machine for clause 6-6-1-2. Hover stops applying when the user no longer designates the element. */
+
+sees SelectorsHoverEnd
+
+variables
+  phase /* Current phase. Machine state, not a gUFO class. */
+
+invariants
+  @typing_phase phase∈Phase
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ hovering
+  end
+
+  event withdraw /* The user no longer designates the element, so hover does not apply. */
+  any element
+  where
+  @grd_phase phase=hovering
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ resting
+  end
+
+end
